@@ -26,7 +26,7 @@ Este arquivo mostra como pôr várias imagens num comentário do Jira com o MCP 
 
    Se uma linha sai com erro 401, o token expirou. Faça a fase 1 de novo e envie só os arquivos que faltam.
 4. Monte o comentário em HTML:
-   - uma menção, quando o usuário pediu (o método do `accountId` está no passo 6 de `../colibri-para-teste/SKILL.md`);
+   - uma menção, quando o usuário pediu (o método do `accountId` está no passo 7 de `../colibri-para-teste/SKILL.md`);
    - o motivo das imagens e o pacote ou commit que elas mostram;
    - uma lista que explica cada número de arquivo. As imagens ficam no fim do comentário, na ordem de `inlineFileId`;
    - os limites do headless, por exemplo "o fundo semitransparente sai sobre preto".

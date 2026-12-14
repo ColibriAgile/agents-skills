@@ -37,6 +37,8 @@ Regra de ouro: use o nome da coluna **Termo** e, na dúvida, cite a **Classe**.
 | Termo | Classe | Use para | Evite chamar de |
 |---|---|---|---|
 | **Diálogo** | `.cm-dialog` (no Angular: `.modal` adaptado) | Pergunta ou formulário curto; confirmar exclusão | popup, modal |
+| **Diálogo do POS** | Avalonia: janela que herda de `DialogoPos` (`Window.dialogo-pos`), da `_lib` | Diálogo próprio de um plugin ou aplicação sobre o POS, com mouse, teclado e toque (perfil Operação, seção 9). Sem desenho no `glossario.html`, que só mostra o CSS | tela, form, popup |
+| Dica de atalho | Avalonia: `BotaoAtalho` (`TextBlock.dica-atalho`) | A tecla de atalho na linha do texto do botão ("Procurar F3") | — |
 | **Painel lateral** (gaveta) | `.cm-drawer` (`.is-open`) | Conteúdo que desliza da direita | — |
 | Menu suspenso | `.cm-menu` (`.cm-menu__title`, `.cm-menu__sep`) | Lista de ações abertas por um botão | dropdown |
 

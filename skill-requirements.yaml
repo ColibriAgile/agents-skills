@@ -38,7 +38,7 @@ skills:
     tools: [MCP Atlassian]
     notes:
       - O MCP do Atlassian precisa de permissão de escrita no Jira para gravar o campo Refinement.
-  # SKILLS/colibri-para-teste/SKILL.md, passos 1 a 7. Lê os IDs dos campos em SKILLS/colibri-notas-release/SKILL.md e SKILLS/colibri-refinar-tarefa/SKILL.md.
+  # SKILLS/colibri-para-teste/SKILL.md, passos 1 a 8. Lê os IDs dos campos em SKILLS/colibri-notas-release/SKILL.md e SKILLS/colibri-refinar-tarefa/SKILL.md.
   colibri-para-teste:
     tools: [Git, GitHub CLI, MCP Atlassian]
     notes:

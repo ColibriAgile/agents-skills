@@ -2,7 +2,7 @@
 
 ## Contrato do explorador
 
-Subagentes são exploradores somente leitura. Nunca editam arquivos, rodam comandos que escrevam em `bin/`, `obj/`, fixtures ou estado do repositório, executam skill de etapa nem fazem perguntas ao usuário. A sessão coordenadora grava todos os artefatos e todo o código. Há duas exceções, cada uma com contrato próprio: o revisor delegado, que roda `sdd-revisar-codigo` e grava só o relatório, pelo `references/revisao-delegada.md` da skill `sdd-revisar-codigo`; e o Goldfish do nível `sdd-egm`, que grava só o arquivo da sua lente: sobre o conceito, pelo `references/lentes-conceito.md` da skill `sdd-explorar-conceito`; sobre PRD, TechSpec e tasks, pelo `references/contrato-goldfish.md` da skill `sdd-revisar-design`. As regras abaixo valem para exploradores.
+Subagentes são exploradores somente leitura. Nunca editam arquivos, rodam comandos que escrevam em `bin/`, `obj/`, fixtures ou estado do repositório, executam skill de etapa nem fazem perguntas ao usuário. A sessão coordenadora grava todos os artefatos e todo o código. Há três exceções, cada uma com contrato próprio: o revisor delegado, que roda `sdd-revisar-codigo` e grava só o relatório, pelo `references/revisao-delegada.md` da skill `sdd-revisar-codigo`; o executor de raia, que só existe com a execução paralela decidida pelo humano e grava código no worktree da sua raia, pelo `references/execucao-paralela.md` da skill `sdd-orquestrar-tasks`; e o Goldfish do nível `sdd-egm`, que grava só o arquivo da sua lente: sobre o conceito, pelo `references/lentes-conceito.md` da skill `sdd-explorar-conceito`; sobre PRD, TechSpec e tasks, pelo `references/contrato-goldfish.md` da skill `sdd-revisar-design`. As regras abaixo valem para exploradores.
 
 Envie um explorador só quando responder exigir varrer muitos arquivos, diretórios ou convenções e apenas a conclusão importar; responda perguntas pontuais com buscas diretas. Envie a cada explorador a pergunta exata, os caminhos ou símbolos de partida, a restrição de somente leitura, as fontes que pode ler e o formato de retorno: conclusão, evidência `caminho:linha` e o que não conseguiu confirmar. Confira as linhas citadas antes que código ou artefato dependa delas.
 
@@ -12,7 +12,7 @@ Somente o coordenador pergunta ao usuário e registra aprovações. Explorador d
 
 ## Concorrência e retomada
 
-- Dependências entre fases são sequenciais. Paralelize exploradores com perguntas disjuntas; a sessão grava uma unidade por vez.
+- Dependências entre fases são sequenciais. Paralelize exploradores com perguntas disjuntas; a sessão grava uma unidade por vez. Na execução paralela, cada executor grava no worktree da sua raia, e o checkout principal continua com um só escritor, a sessão coordenadora.
 - Prefira modelo herdado e configuração estável; maior orçamento não autoriza trocar modelo. Reutilize um explorador para desdobramento da mesma pergunta; abra outro para pergunta independente ou contexto desatualizado.
 - No worktree compartilhado, o diff inclui mudanças preexistentes e alheias: compare apenas o escopo da unidade contra o baseline registrado. Builds/testes com `bin/`, `obj/` ou fixtures comuns ficam serializados.
 - Aguarde/pesquise o handle real de explorador ou processo em curso. Timeout de observação não significa término; não pause a sessão nem inicie trabalho dependente até confirmar estado terminal ou ausência do handle.

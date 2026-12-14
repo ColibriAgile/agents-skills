@@ -1,11 +1,13 @@
 ---
 name: migrar-ui-para-avalonia
-description: "Avalonia: migração dos diálogos de CoLib.UI (WinForms + DevExpress) e da ponte CoLib.Plugin.UI para CoLib.Ui.Avalonia num projeto Colibri. Use quando o usuário pedir para migrar para Avalonia os diálogos de um projeto (DlgMsg, HtmlDlg, DlgPedeValor, DlgEscolheValorGrid, HtmlDlgConsulta, DlgAguarde). Don't use for reescrever telas próprias do projeto feitas com controles DevExpress (XtraForm, GridControl), para alterar CoLib.UI ou o tema da _lib, nem para o visual do perfil Admin (use colibri-design-kit)."
+description: "Avalonia: migração dos diálogos de CoLib.UI (WinForms + DevExpress) e da ponte CoLib.Plugin.UI para CoLib.Ui.Avalonia num projeto Colibri, e criação de diálogo próprio sobre o POS no padrão do kit (DialogoPos, BotaoAtalho, Teclado compacto). Use quando o usuário pedir para migrar para Avalonia os diálogos de um projeto (DlgMsg, HtmlDlg, DlgPedeValor, DlgEscolheValorGrid, HtmlDlgConsulta, DlgAguarde), ou para criar, reescrever em Avalonia ou ajustar um diálogo próprio de plugin ou aplicação que abre sobre o POS. Don't use for telas cheias próprias que não são diálogo (XtraForm, GridControl), para alterar CoLib.UI ou o tema da _lib, nem para o visual do perfil Admin (use colibri-design-kit)."
 ---
 
 # Migrar diálogos de CoLib.UI para Avalonia
 
 O projeto consumidor troca os diálogos de `CoLib.UI` (WinForms + DevExpress) pelos de `CoLib.Ui.Avalonia`. A biblioteca fica no checkout do dotnet-lib, em geral o submódulo `_lib`. Para o motivo de uma regra, leia `docs/adr/0002` a `0009` desse checkout.
+
+Para criar ou ajustar um diálogo próprio que abre sobre o POS, siga a seção "Diálogo novo sobre o POS", no fim desta skill.
 
 ## Regras
 
@@ -82,3 +84,47 @@ Estes itens de `CoLib.UI` não existem em `CoLib.Ui.Avalonia`:
    ```
 
 *Done when:* a busca dá zero, cada projeto compila com 0 erros e 0 avisos, os testes headless passam, e o usuário recebeu o comando da Demo.
+
+## Diálogo novo sobre o POS
+
+Um diálogo próprio de plugin ou aplicação que abre sobre o POS (tela de 1024 × 768 ou 1366 × 768, com mouse, teclado e toque) segue a regra do diálogo do POS do Colibri Design Kit (`colibri-design-kit`, `DESIGN.md`, seção 9). A biblioteca entrega o padrão: o diálogo não acerta tamanhos à mão. Vale também para um diálogo próprio de WinForms reescrito em Avalonia e para o ajuste de um diálogo que já existe.
+
+### 1. Conferir a biblioteca e o caso
+
+1. Leia a seção "Diálogo novo sobre o POS" do `AGENTS.md` do checkout da biblioteca. Ela vale mais que esta skill quando os dois divergem.
+2. Se `CoLib.Ui.Avalonia/Dialogos/DialogoPos.cs` não existe no checkout, pare e diga ao usuário que a biblioteca é antiga demais: o submódulo precisa ser atualizado antes.
+3. Confira se um diálogo da biblioteca (`DlgMsg`, `DlgPedeValor`, `DlgConsulta`, `DlgMenu`, `DlgEscolheValor`) já resolve o caso. Se resolve, use-o e pare aqui.
+
+*Done when:* o `AGENTS.md` foi lido, a biblioteca tem `DialogoPos`, e está registrado por que nenhum diálogo da biblioteca serve.
+
+### 2. Montar o diálogo
+
+1. A janela herda de `DialogoPos` e monta o conteúdo com `MontarComRodape(corpo, esquerda, direita)`: à esquerda, as ações do diálogo; à direita, Cancelar (classe `perigo`) e a ação principal (classe `primario`), nessa ordem.
+2. Cada botão com tecla de atalho é `BotaoAtalho(texto, atalho)`; para trocar o texto depois, use a propriedade `Texto`.
+3. Cada campo é `TextBox` com o rótulo `TextBlock.rotulo` acima dele, sem a tecla de função no rótulo.
+4. O teclado na tela, quando houver, é `Teclado` no tamanho padrão. Use `Tamanho = TamanhoTeclado.Grande` só se o teclado é a tarefa principal da tela e sobra espaço, e escreva o motivo num comentário.
+5. Trate Esc (cancela), Enter (confirma) e as teclas mostradas nos botões no `KeyDown` da janela, com `RoutingStrategies.Tunnel`.
+
+*Done when:* o diálogo compila com 0 erros e 0 avisos e abre com Esc, Enter e cada tecla dos botões funcionando.
+
+### 3. Conferir as regras
+
+Procure no código do diálogo e corrija cada ocorrência:
+
+- `FontSize`, `MinHeight`, `Height`, `Padding`, `Foreground`, `Background` ou `BorderBrush` em campos, rótulos e botões: a classe `dialogo-pos` já dá a escala e as cores;
+- `WindowDecorations`, `SystemDecorations`, `ShowInTaskbar`, `SizeToContent`, `CanResize` ou `RequestedThemeVariant` na janela: a base já configura;
+- botão com texto e tecla montados à mão num `StackPanel`, ou um método `Botao(...)` próprio: troque por `BotaoAtalho`;
+- `(F9)` ou outra tecla de função em rótulo de campo;
+- estilo sobre `Button.tecla` ou `Border.teclado`, ou teclas ajustadas por `GetVisualDescendants` sobre o `Teclado`.
+
+Um desvio pedido pelo usuário fica registrado no `docs/design/DECISOES.md` do projeto (verbo `desvio` da skill `colibri-design-kit`), com o motivo.
+
+*Done when:* a busca não acha nenhuma ocorrência sem desvio registrado.
+
+### 4. Verificar
+
+1. Teste o comportamento com `Avalonia.Headless`. Use como exemplo `CoLib.Ui.Avalonia.Testes/Dialogos/DialogoPosTestes.cs` da biblioteca.
+2. Gere capturas do diálogo sem monitor com a skill `colibri-capturas-avalonia`, em cada estado importante (vazio, preenchido, com erro, com o teclado alfabético e o numérico). Confira em cada imagem que o diálogo inteiro cabe em 1024 × 768, sem texto cortado, e que o rodapé tem as ações à esquerda e Cancelar | principal à direita.
+3. Para um PR, rode `colibri-design-kit revisar`: os itens O15 a O17 da rubrica cobrem estas regras.
+
+*Done when:* os testes passam, cada captura foi conferida, e o resultado do `revisar` está no relatório (ou o usuário dispensou o PR).

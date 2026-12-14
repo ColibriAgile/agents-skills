@@ -57,12 +57,15 @@ Leia também as linhas `-`. Perder um sinal é regressão mesmo quando nenhuma l
 | diálogo ou folha de confirmação, "Desfazer" | K8 |
 | classe de superfície `.ct-app--*` ou `.ct-app--kiosk` | O1 |
 | `.cp-modo-toque` ou `.cp-modo-bump` na raiz da grade (leva o `--ct-col-min`), limite de colunas no cálculo do empilhamento | O11, R4 |
-| ícone ou rótulo da urgência na linha de origem do card de agrupamento, faixa de aviso do despacho | R6 |
+| ícone ou rótulo da urgência na linha de origem do card de agrupamento, faixa de aviso da expedição | R6 |
 | `.ct-app--vidro-*` com os tokens de `derivarVidro`, a etiqueta de vidro do `.ct-secao__titulo`, o `.ct-entrada__painel` da tela de entrada, `.ct-app--vidro-economico` | O13 |
 | `.ct-keyboard`, `.ct-keypad` ou `.ct-teclado` trocados por teclado próprio, `hidden` na camada fora de uso, `bi-shift-fill` na Maiúscula ligada | O14 |
 | `.ct-product__link` (o cartão inteiro tocável), o `.ct-product__add` de um cartão ou o `aria-label` dele | O12 |
 | `.cm-skip` ou o `id="conteudo"` da área de conteúdo | S1 |
 | Avalonia: `StackPanel.grupo-botoes` desfeito | K1 |
+| Avalonia: diálogo do POS deixando de herdar `DialogoPos` (ou a classe `dialogo-pos` tirada), `MontarComRodape` trocado por rodapé próprio, ou `FontSize`, `MinHeight`, `Height`, `Padding` ou cor acrescentados nos campos, rótulos e botões do diálogo | O15 |
+| Avalonia: `BotaoAtalho` trocado por `Button` com texto e tecla montados à mão | O16 |
+| Avalonia: estilo do projeto sobre `Button.tecla` ou `Border.teclado`, ajuste das teclas pela árvore visual do `Teclado`, ou `TamanhoTeclado.Grande` acrescentado sem motivo | O17 |
 | `.cm-statusbar` (ou `Border.barra-status`) levada para fora da área principal, ou a versão acrescentada a ela | S6 |
 | Avalonia: `StyleInclude` de `TemaColibri.DataGrid.axaml`, `CellStyleClasses="dado"` ou `"numero"`, `AutomationProperties.Name` de `Button.acao-linha`, `MinWidth` da `Border.lateral` trocado por `Width` | K3, K2, S2 |
 | informação da loja (`.ct-loja__info`), taxa ou total antes de finalizar | W2 |

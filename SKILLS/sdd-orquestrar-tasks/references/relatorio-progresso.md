@@ -5,7 +5,7 @@ Informa o estado da feature e das tasks a uma visão de progresso, como o mod `f
 ## Disponibilidade e responsável
 
 - Informe só quando o host oferecer a ferramenta de progresso: `mcp__feature-progress__report` no Claude Code. Sem ela, pule cada passo de relatório sem pergunta, sem registro e sem nova tentativa.
-- Informa a sessão que grava os artefatos da feature: o coordenador sob `sdd-orquestrar-fluxo`, ou a sessão que executa uma skill de etapa sozinha. Revisores delegados e exploradores nunca informam; o coordenador informa o início e o fim deles.
+- Informa a sessão que grava os artefatos da feature: o coordenador sob `sdd-orquestrar-fluxo`, ou a sessão que executa uma skill de etapa sozinha. Revisores delegados, executores de raia e exploradores nunca informam; o coordenador informa o início e o fim deles.
 - Um relatório recusado ou com falha não para a etapa. Corrija a entrada uma vez quando a resposta nomear um campo errado; senão, anote no handoff e siga.
 
 ## Identidade
@@ -24,6 +24,7 @@ Informa o estado da feature e das tasks a uma visão de progresso, como o mod `f
 | Revisão delegada | `references/revisao-delegada.md` da skill `sdd-revisar-codigo`, Reservar | Feature `review`, `round` = `NN` de `codereview_NN` |
 | Relatório recebido | a mesma referência, Receber | Feature: a próxima fase, como o fluxo roteia o status |
 | Task selecionada | `sdd-orquestrar-tasks` passo 3, `sdd-executar-correcoes` passo 3 | Task `active` |
+| Raia despachada | `execucao-paralela.md`, Despachar | Cada task da raia `active`, com `group` igual ao nome da raia; o coordenador informa, nunca o executor |
 | Subtarefa marcada com evidência | `sdd-executar-task` passo 3 | Task `steps` `{ done, total }` |
 | Task aprovada e movida | `sdd-orquestrar-tasks` passo 7, `sdd-executar-correcoes` | Task `done`, `link` para o caminho em `done/` |
 | Task bloqueada | `sdd-orquestrar-tasks`, `sdd-executar-task`, `sdd-executar-correcoes` | Task `blocked`, `note` com o bloqueio em uma linha |

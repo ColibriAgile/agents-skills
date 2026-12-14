@@ -13,6 +13,7 @@
 | --- | --- | --- |
 | PRD | `tasks/prd-[slug]/prd.md` | lido |
 | TechSpec | `tasks/prd-[slug]/techspec.md` | lido |
+| Histórias, contrato público, mapa de UI, testes | `[os que existirem na pasta]` | lido / ausente |
 | Manifesto | `tasks/prd-[slug]/tasks.md` | lido |
 | Implementação | `[diff, handoffs e arquivos]` | [delimitado/limitado] |
 
@@ -21,6 +22,7 @@
 | Origem | Obrigação | Implementação | Teste | Estado | Evidência |
 | --- | --- | --- | --- | --- | --- |
 | RF-01 | [requisito] | `[arquivo:símbolo]` | `[teste]` | conforme/não conforme/pendente/não verificável | [evidência] |
+| US-01.EC-1 | [borda] | `[arquivo:símbolo]` | TC-03 `[teste]` | [estado] | [evidência] |
 
 ## Conformidade com rules e skills
 

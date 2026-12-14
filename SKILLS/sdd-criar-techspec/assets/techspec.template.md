@@ -3,6 +3,9 @@
 ## Fontes e rastreabilidade
 
 - PRD: `tasks/prd-[slug]/prd.md`
+- Histórias: [`historias.md` | na tabela do PRD, nível `sdd-enxuto`]
+- Superfície: [`contrato-publico.md`, `mapa-ui.md` | `Sem superfície pública alterada`]
+- Casos de teste: [`testes.md` | na tabela `TC` abaixo, nível `sdd-enxuto`]
 - Instruções e skills aplicáveis: [nomes]
 - Evidência no código existente: [caminhos e símbolos]
 
@@ -34,7 +37,7 @@
 
 ## Contratos e dados
 
-[Inclua somente contratos alterados. Para cada um, documente campos, tipos, obrigatoriedade, validação, compatibilidade e exemplos necessários. Remova a seção se não se aplicar.]
+[Projeto interno dos contratos alterados: campos, tipos, obrigatoriedade, validação e compatibilidade. Os exemplos que o consumidor vê ficam em `contrato-publico.md`, e esta seção é coerente com eles. Sem contrato alterado, escreva `Sem superfície pública alterada` e as superfícies conferidas.]
 
 ## Integrações e interfaces
 
@@ -47,7 +50,15 @@
 - Concorrência e idempotência: [garantia, se aplicável]
 - Rollback ou reversão: [procedimento]
 
+### Invariantes
+
+[Para caminho sensível a concorrência, posse de recurso ou integridade de dado: os invariantes em lista numerada, nunca em prosa. Sem caminho assim, diga isso em uma linha.]
+
+1. [invariante que vale sempre, verificável por um `TC`]
+
 ## Sequenciamento
+
+[A primeira etapa entrega o problema motivador do PRD de ponta a ponta.]
 
 | Etapa | Depende de | Resultado verificável |
 | --- | --- | --- |
@@ -59,6 +70,8 @@
 - E2E: [omitido por política desktop .NET | cenário pertinente para outro alvo]
 - Pré-requisitos e exclusões dos comandos: [ambiente, filtros/projetos sem E2E desktop]
 - Aceite manual: [roteiro, resultado esperado e responsável, quando necessário]
+
+[Os casos ficam em [testes.md](testes.md). A tabela abaixo é exclusiva do nível `sdd-enxuto`; remova nos demais.]
 
 | ID | Obrigações | Nível | Cenário | Resultado esperado | Comando ou projeto |
 | --- | --- | --- | --- | --- | --- |
@@ -96,12 +109,21 @@ Hits que já existiam nos arquivos alvo antes da implementação. Hit listado aq
 - Risco: [probabilidade, impacto e mitigação]
 - Pendente: [decisão, responsável e itens afetados]
 
+## Premissas e valores padrão
+
+[Toda premissa assumida e todo valor padrão escolhido, com o valor, para responder de antemão ao "e se".]
+
+- [premissa ou padrão — valor — o que muda se estiver errado]
+
 ## Arquivos relevantes
 
 [No nível `sdd-egm`, substituída por `Plano de implementação detalhado`.]
 
-- Modificar: `[caminho]`
-- Criar: `[caminho, se necessário]`
+[Índice "leia primeiro" de quem implementa: cada caminho com o motivo, e `caminho:linha-linha` quando um trecho carrega o padrão a seguir.]
+
+- Modificar: `[caminho:linhas]` — [o que estabelece e por que o desenho depende dele]
+- Criar: `[caminho, se necessário]` — [papel]
+- Seguir como padrão: `[caminho:linhas]` — [o padrão a espelhar]
 
 ## Plano de implementação detalhado
 

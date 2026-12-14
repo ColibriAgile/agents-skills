@@ -6,7 +6,7 @@ argument-hint: --prd nome-da-feature --num numero-da-revisao
 
 # Planejar correções SDD
 
-1. Fixe uma única `tasks/prd-[slug]/codereview_[num]/` por argumento ou contexto. Quando `tasks/prd-[slug]/snapshot-contexto.md` existir, carregue-o antes pelo ramo Carregar da skill `sdd-snapshot`. Busque somente valores ausentes; múltiplas candidatas exigem escolha. Exija e leia `codereview.md` uma vez; preserve-o.
+1. Em uso avulso, leia integralmente `references/repositorio-git.md` da skill `sdd-orquestrar-fluxo` e faça a conferência do repositório antes de ler o código ou gravar. Fixe uma única `tasks/prd-[slug]/codereview_[num]/` por argumento ou contexto. Quando `tasks/prd-[slug]/snapshot-contexto.md` existir, carregue-o antes pelo ramo Carregar da skill `sdd-snapshot`. Busque somente valores ausentes; múltiplas candidatas exigem escolha. Exija e leia `codereview.md` uma vez; preserve-o.
    **Saída:** revisão exata e legível, sem misturar IDs entre relatórios.
 2. Classifique todo item como acionável, informativo ou pendente. Em `APROVADO`, planeje só o solicitado; em `APROVADO COM RESSALVAS`, melhorias exigem escopo autorizado; em `REPROVADO`, cubra violações, incompletude e falhas. Status desconhecido permite somente achados explicitamente acionáveis.
    Preserve `CR-NN`; no legado sem IDs, atribua ID local por ordem e seção. Inventarie metadados da raiz e `done/` para reaproveitar tasks; identidade do achado é caminho da revisão + ID.

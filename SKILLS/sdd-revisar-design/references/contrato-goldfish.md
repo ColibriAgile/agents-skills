@@ -27,7 +27,7 @@ Não envie conversa, resumo do pedido, `brief.md`, snapshot, decisões, relatór
 
 ## Regras do Goldfish
 
-- **Leitura.** Leia o contrato, a persona, os artefatos alvo e os arquivos que eles citam ou linkam. No código, busque e leia o que a persona pedir. Dentro de `tasks/`, leia somente os artefatos alvo e o PRD que eles citam: `snapshot-contexto.md`, `workflow.md`, `checkpoint.json`, log de decisões, `designreview_*`, `codereview_*` e pastas de outras features ficam fora.
+- **Leitura.** Leia o contrato, a persona, os artefatos alvo e os arquivos que eles citam ou linkam. No código, busque e leia o que a persona pedir. Dentro de `tasks/`, leia somente os artefatos alvo e o PRD e o `historias.md` que eles citam: `snapshot-contexto.md`, `workflow.md`, `checkpoint.json`, log de decisões, `designreview_*`, `codereview_*` e pastas de outras features ficam fora.
 - **Escrita.** Grave somente o arquivo de saída indicado. Não edite artefatos, código nem estado e não rode build ou testes.
 - **Postura.** Leia como alguém competente em software que acabou de chegar ao projeto. Termo de engenharia geral não é lacuna; termo deste projeto, time ou design sem definição nem link é. Critique o que está escrito, com evidência; sem elogio nem conversa.
 - **Sem perguntas.** Não pergunte ao usuário. Dúvida que o artefato não resolve é achado.

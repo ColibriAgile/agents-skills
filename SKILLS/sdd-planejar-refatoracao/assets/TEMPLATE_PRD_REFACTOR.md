@@ -1,5 +1,7 @@
 # PRD — Refatoração de [alvo]
 
+**Chamado:** [chave do Jira, ex.: `WIN-1234`; remova a linha sem chamado]
+
 ## Contexto e motivação
 
 [Problema estrutural, custo atual e razão para refatorar agora.]

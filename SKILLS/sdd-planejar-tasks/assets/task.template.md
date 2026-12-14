@@ -29,12 +29,14 @@ Use as versões atuais de PRD e TechSpec já carregadas; recupere somente fontes
 | --- | --- | --- |
 | RF-01 | `prd.md#requisitos-funcionais` | [requisito] |
 | CMP-01 | `techspec.md#componentes-e-fluxo` | [decisão técnica] |
+| US-01.AC-1 | `historias.md#us-01` | [critério de aceite] |
 
 ## Contexto a recuperar sob demanda
 
 - Skills aplicáveis: [nomes registrados na TechSpec]
 - Código existente: `[arquivo ou módulo]` — [por que é relevante]
-- Contrato ou integração: `[seção da TechSpec]`
+- Contrato ou integração: `[seção da TechSpec ou de contrato-publico.md]`
+- Histórias, casos de teste e telas: `[IDs em historias.md, testes.md e mapa-ui.md que esta task entrega]`
 
 ## Trabalho
 
@@ -48,6 +50,7 @@ Use as versões atuais de PRD e TechSpec já carregadas; recupere somente fontes
 
 ## Verificação
 
+- Casos de `testes.md` desta task: [TC-01, TC-02 | sem `testes.md`: descreva os cenários abaixo]
 - Unitário: [cenário e resultado esperado]
 - Integração: [fronteira, ambiente e resultado esperado; dublê somente se representar o contrato]
 - E2E: [omitido por política desktop .NET | fluxo pertinente de outro alvo]

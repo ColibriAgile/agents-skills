@@ -7,7 +7,7 @@ Protocolo para a sessão autora que chega à revisão e, em vez de encerrar a se
 O host precisa lançar um subagente que:
 
 - começa com **contexto novo**. Subagente que herda a conversa (no Claude Code, `fork`) carrega o enquadramento do autor e não é revisor;
-- trabalha no **mesmo worktree**, porque a revisão julga o diff não commitado contra `--base`. Worktree isolado ou cópia do repositório não é elegível;
+- trabalha no **mesmo worktree** da sessão autora, porque a revisão julga o estado integrado da feature contra `--base`: mudanças commitadas, como as da execução paralela, e não commitadas. Worktree isolado ou cópia do repositório não é elegível;
 - lê e grava arquivos e roda comandos de build e teste. Explorador somente leitura (no Claude Code, `Explore`) não é elegível.
 
 No Claude Code, o `Agent` com `subagent_type` de uso geral (`general-purpose`), sem `isolation`, atende; no Codex, um agente novo sem histórico. Preserve o modelo herdado. Sem subagente elegível, ou quando o usuário pediu revisão em sessão nova, siga a regra de independência como antes: pausa de sessão recomendando encerrar.

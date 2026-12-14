@@ -10,8 +10,8 @@ Dois papéis. O **Elefante** é esta sessão: escreveu ou herdou os artefatos, c
 
 | Escopo | Momento | Alvo | Lentes por rodada | Parada |
 | --- | --- | --- | --- | --- |
-| `produto` | Antes do HIL 1 | `prd.md` | `compreensao`, `zoom-out` | Rodada limpa; teto de 2 rodadas (uma re-auditoria) |
-| `projeto` | Antes do HIL 2 | `techspec.md`, `tasks.md`, `task_*.md` (PRD como fonte citada) | `compreensao`, `zoom-out`, `critico`, `prontidao`, `codigo` | Duas rodadas limpas seguidas; teto de 3 rodadas |
+| `produto` | Antes do HIL 1 | `prd.md` e, quando existir, `historias.md` | `compreensao`, `zoom-out` | Rodada limpa; teto de 2 rodadas (uma re-auditoria) |
+| `projeto` | Antes do HIL 2 | `techspec.md`, `tasks.md`, `task_*.md` e os que existirem entre `contrato-publico.md`, `mapa-ui.md` e `testes.md` (PRD e `historias.md` como fontes citadas) | `compreensao`, `zoom-out`, `critico`, `prontidao`, `codigo` | Duas rodadas limpas seguidas; teto de 3 rodadas |
 
 Antes do passo 4, leia integralmente [references/resolucao.md](references/resolucao.md): ela define **aberto**, **assentado** e **rodada limpa** e rege a resolução.
 

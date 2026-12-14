@@ -15,7 +15,7 @@ web
 
 ## Users
 
-[Quem usa cada superfície, em que contexto e com que frequência. Ex.: o cliente da loja no cardápio, no totem e no painel de pedidos prontos; a equipe de cozinha e expedição no KDS; o atendente no menu de serviço.]
+[Quem usa cada superfície, em que contexto e com que frequência. Ex.: o cliente da loja no cardápio, no totem e no painel de pedidos prontos; a equipe de cozinha e de despacho no KDS; o atendente no menu de serviço.]
 
 ## Product Purpose
 

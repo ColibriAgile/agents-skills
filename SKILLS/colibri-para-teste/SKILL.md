@@ -1,6 +1,6 @@
 ---
 name: colibri-para-teste
-description: 'Passa uma tarefa do Jira para teste ao final da sessão: valida a tarefa, envia o código, dispara o build, comenta com o link do pacote e move a tarefa para Ready to test.'
+description: 'Passa uma tarefa do Jira para teste ao final da sessão: valida a tarefa, confere a versão do pacote com a do Jira, envia o código, dispara o build, comenta com o link do pacote e move a tarefa para Ready to test.'
 argument-hint: '[CHAVE-123] [@usuário a mencionar no comentário]'
 disable-model-invocation: true
 ---
@@ -30,7 +30,7 @@ As operações `listJiraIssueTransitions`, `getJiraBoardSprintData`, `getJiraPro
 ## Argumentos
 
 - **Chave da tarefa** (`ABC-123`): opcional. Sem ela, procure a chave no contexto da sessão, no nome da branch e nas mensagens dos commits locais. Sem chave nesses lugares, **pergunte**.
-- **Usuário a mencionar**: opcional. Com ele, o comentário do passo 6 menciona esse usuário. Sem ele, o comentário fica sem menção.
+- **Usuário a mencionar**: opcional. Com ele, o comentário do passo 7 menciona esse usuário. Sem ele, o comentário fica sem menção.
 
 ## Passo 1: Validar a tarefa
 
@@ -65,31 +65,50 @@ As operações `listJiraIssueTransitions`, `getJiraBoardSprintData`, `getJiraPro
 
 *Pronto quando:* o status é um status de entrada, e cada outro item está correto, gravado ou aceito como pendência.
 
-## Passo 2: Decidir o destino da branch
+## Passo 2: Conferir a versão do pacote
+
+O pacote sai com a versão do Jira. O build lê os 3 primeiros números da versão no `versao.ini` do commit enviado, e o 4º número vem da execução. Por isso a conferência acontece antes do push.
+
+1. Pule o passo se a tarefa não tem `fixVersions` (a Versão ficou como pendência no passo 1). Guarde o motivo para o relatório.
+2. Procure os `versao.ini` em `_build/`, `.build/` e nas subpastas delas (ex.: `.build/app/`, `_build/scripts/`). Os `versao.ini` em `_lib/` e nos submódulos são versões de bibliotecas: eles ficam fora.
+3. De cada `versao.ini`, leia a seção `[versaoinfo]`: `MajorVersion.MinorVersion.Release`. Cada `versao.ini` é um pacote. Com mais de 1, o nome do pacote vem da subpasta e do campo `nome` do `manifesto.server` em `pacote/`, ao lado do `versao.ini`.
+4. Ligue cada versão de `fixVersions` ao `versao.ini` do mesmo produto. O nome da versão tem o produto e 2 ou 3 números (ex.: `POS 11.2`, `POS Scripts 2.9.2`). Se a ligação é ambígua, **pergunte**. Uma versão sem `versao.ini` do produto fica só para a conferência do passo 6.
+5. Compare só os números que o nome da versão tem: `POS 11.2` compara `MajorVersion` e `MinorVersion`.
+6. Se um pacote tem diferença, mostre a versão do Jira e a do `versao.ini` de cada pacote e **pergunte**:
+   - **Gravar a versão do Jira no `versao.ini`.** É a recomendada quando o Jira é maior. Com 2 números no nome, grave `X.Y.0`. Altere só as 3 chaves e mantenha a codificação e as quebras de linha do arquivo. O commit do passo 4 leva a alteração.
+   - **Corrigir a versão no Jira.** É a recomendada quando o Jira é menor: o `versao.ini` menor gera um pacote mais antigo que os pacotes já publicados. Mostre as versões `unreleased` do produto (`getJiraProjectVersions`), grave a escolhida com `editJiraIssue` e compare de novo.
+   - **Parar.**
+
+   A skill só continua com as versões iguais.
+
+*Pronto quando:* cada pacote ligado a uma versão do Jira tem o `versao.ini` igual a ela, e a versão conferida de cada pacote está guardada; ou o passo foi pulado com o motivo guardado.
+
+## Passo 3: Decidir o destino da branch
 
 1. Leia a branch atual com `git branch --show-current`. A branch principal é `main` ou `master`, a que existe no `origin`.
-2. Se a branch atual é a principal, vá ao passo 3.
+2. Se a branch atual é a principal, vá ao passo 4.
 3. Se não é, **pergunte**:
    - **Merge e apagar:** merge da branch na principal, push da principal e remoção da branch local e da remota.
    - **Push da branch:** push só da branch atual.
 
 *Pronto quando:* a branch de destino do push é conhecida.
 
-## Passo 3: Commit e push
+## Passo 4: Commit e push
 
 1. Se `git status --porcelain` mostra alterações, faça o commit na branch atual. O título e o idioma seguem o `git log -8 --format=%s`. A mensagem é conventional commit, com 1 linha em branco entre o título e os bullets. Os hooks rodam sempre: um hook com falha para a skill.
 2. Com **Push da branch:** `git push`. Sem upstream, `git push -u origin <branch>`.
 3. Com **Merge e apagar:**
    1. `git fetch origin`, `git switch <principal>` e `git pull --ff-only`.
    2. `git merge <branch>`. Se o merge tem conflito, faça `git merge --abort`, volte para a branch e pare.
-   3. `git push`.
-   4. `git branch -d <branch>` e `git push origin --delete <branch>`. Se o `-d` recusa, mostre `git log <principal>..<branch>` e **pergunte**. A resposta `remote ref does not exist` quer dizer que a branch remota já não existe.
+   3. Leia de novo os `versao.ini` do passo 2. Se o merge mudou um valor conferido, mostre a diferença e **pergunte** com as opções do item 6 do passo 2. A correção do `versao.ini` entra num commit na principal.
+   4. `git push`.
+   5. `git branch -d <branch>` e `git push origin --delete <branch>`. Se o `-d` recusa, mostre `git log <principal>..<branch>` e **pergunte**. A resposta `remote ref does not exist` quer dizer que a branch remota já não existe.
 4. Se o push é recusado por não ser fast-forward, faça `git pull --rebase` e o push de novo. Se o rebase tem conflito, faça `git rebase --abort` e pare. Outra recusa (permissão, branch protegida): mostre a saída e pare.
 5. Guarde o SHA enviado: `git rev-parse HEAD`.
 
 *Pronto quando:* `git status -sb` mostra a branch de destino sem commits à frente do `origin`.
 
-## Passo 4: Disparar o build
+## Passo 5: Disparar o build
 
 1. Leia `.github/workflows/*.yml`. Os candidatos são os workflows de build com `workflow_dispatch` ou com `on.push` para a branch de destino. Ignore deploy, limpeza e análise.
 2. Se há mais de 1 candidato, **pergunte** qual é o build da tarefa.
@@ -103,7 +122,7 @@ As operações `listJiraIssueTransitions`, `getJiraBoardSprintData`, `getJiraPro
 
 *Pronto quando:* a execução do SHA enviado terminou com `success`, e o id e a URL dela estão guardados.
 
-## Passo 5: Obter o link do pacote
+## Passo 6: Obter o link do pacote
 
 1. Leia os artefatos da execução: `gh api repos/{owner}/{repo}/actions/runs/<id>/artifacts --jq '.artifacts[] | {id, name, expires_at}'`. O `gh` completa `{owner}` e `{repo}` com o repositório atual.
 2. O link de cada artefato é `https://github.com/<owner>/<repo>/actions/runs/<id>/artifacts/<artifact id>`. A versão do pacote está no nome do artefato (por exemplo `col-POS_master_11_2_0_159.zip` → `11.2.0.159`).
@@ -111,10 +130,12 @@ As operações `listJiraIssueTransitions`, `getJiraBoardSprintData`, `getJiraPro
    - um release do SHA enviado: para cada tag de `gh release list --limit 5`, compare `git rev-list -n 1 <tag>` com o SHA (faça `git fetch --tags` antes). O link é o `url` de `gh release view <tag> --json url`;
    - uma página publicada: o `id` do deployment em `gh api "repos/{owner}/{repo}/deployments?sha=<SHA>"`. O link é o `environment_url` do primeiro item de `gh api repos/{owner}/{repo}/deployments/<id>/statuses`.
 4. Se nenhum link existe, **pergunte** ao usuário o link do pacote.
+5. Se a tarefa tem `fixVersions`, confira a versão de cada pacote. Ligue o pacote à versão do Jira do mesmo produto, como no item 4 do passo 2. Compare só os números que o nome da versão tem. Esta conferência é a única para os repositórios sem `versao.ini`.
+6. Se uma versão é diferente, mostre o pacote, a versão do pacote e a versão do Jira, e pare. A tarefa fica sem comentário e no mesmo status.
 
-*Pronto quando:* há 1 link ou mais, cada um com o nome do pacote, a versão e a data de validade quando o link é um artefato.
+*Pronto quando:* há 1 link ou mais, cada um com o nome do pacote, a versão e a data de validade quando o link é um artefato; e cada pacote ligado a uma versão do Jira tem os números dela.
 
-## Passo 6: Comentar na tarefa
+## Passo 7: Comentar na tarefa
 
 1. Monte o comentário em HTML, no formato dos comentários "Pacotes para o QA":
 
@@ -140,21 +161,22 @@ As operações `listJiraIssueTransitions`, `getJiraBoardSprintData`, `getJiraPro
 
 *Pronto quando:* o Jira retornou o `commentId`.
 
-## Passo 7: Mover para Ready to test
+## Passo 8: Mover para Ready to test
 
-1. Se a tarefa já está no status de saída, vá ao passo 8.
+1. Se a tarefa já está no status de saída, vá ao passo 9.
 2. Leia as transições com `listJiraIssueTransitions`. Escolha a transição que leva ao status de saída. O nome da transição pode ser diferente do nome do status.
 3. Chame `transitionJiraIssue` com o `transitionId`.
 4. Se nenhuma transição leva ao status de saída, mostre as transições disponíveis e pare.
 
 *Pronto quando:* a resposta de `transitionJiraIssue` mostra o status de saída, ou a tarefa já estava nele.
 
-## Passo 8: Relatório
+## Passo 9: Relatório
 
 Informe ao usuário:
 
 - a chave da tarefa e o status final;
 - os campos gravados no passo 1 e as pendências aceitas;
+- a versão do Jira e a versão de cada pacote, com o resultado da conferência: igual, `versao.ini` corrigido, Jira corrigido ou passo pulado com o motivo;
 - a branch enviada, o SHA e, com merge, as branches removidas;
 - a URL da execução do build;
 - os links dos pacotes;
