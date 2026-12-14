@@ -48,7 +48,7 @@
 | Grupo | Tasks | Alcance (arquivos e pastas que só o grupo escreve) | Worktree e branch | Estado |
 | --- | --- | --- | --- | --- |
 | Fundação | T01 | [contratos compartilhados] | — | pendente |
-| Raia `[nome]` | T02, T03 | `[pastas e arquivos, incluindo projeto, lockfile, rotas e registros que as tasks alteram]` | [preenchido pela execução] | pendente / em execução / integrando `[commit de topo]` / integrada `[commit da raia]` |
+| Raia `[nome]` | T02, T03 | `[pastas e arquivos, incluindo projeto, lockfile, rotas e registros que as tasks alteram]` | [preenchido pela execução] | pendente / em execução / integrando `[commit de topo]` / integrada `(raia [commit de topo])` |
 | Fecho | T06 | [o que liga as raias] | — | pendente |
 
 | Elegibilidade | Evidência |

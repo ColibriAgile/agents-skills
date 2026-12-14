@@ -7,7 +7,7 @@ A decisão `paralelo` autoriza: commits locais na branch da feature e nas branch
 ## Regras que valem em todas as fases
 
 - **Fase corrente.** As fases correm nesta ordem: fundação, raias, fecho. Onde este arquivo manda executar tasks "pelos passos 3 a 7 do `SKILL.md`", o passo 3 seleciona só tasks do grupo da fase corrente, e "a próxima task elegível" do passo 7 é a próxima desse grupo. Esgotado o grupo, volte a este arquivo.
-- **Toda task aprovada vira commit.** Task de fundação ou de fecho é commitada pela sessão coordenadora logo depois do movimento para `done/` e antes da pausa de sessão do passo 7: só os arquivos que o handoff lista, mensagem `feat([slug]): TXX — [título]`, trailer `SDD-Task: [slug]/TXX`. Assim, código não commitado no checkout principal é sempre a task em andamento desta sessão, e nunca trabalho de uma fase anterior.
+- **Toda task aprovada vira commit.** Task de fundação ou de fecho é commitada pela sessão coordenadora logo depois do movimento para `done/` e antes da pausa de sessão do passo 7: atualize primeiro `done/`, `tasks.md`, `workflow.md`, `checkpoint.json` (e `snapshot-contexto.md` quando a fronteira for pausar) e commite os arquivos listados no handoff **junto com todos os artefatos das specs em `tasks/prd-[slug]/`** (e logs em `tasks/` alterados, sem remover specs), conforme `## Commits parciais` de `references/repositorio-git.md` da skill `sdd-orquestrar-fluxo`, com mensagem `feat([slug]): TXX — [título]` e trailer `SDD-Task: [slug]/TXX`. Assim, código não commitado no checkout principal é sempre a task em andamento desta sessão, e nunca trabalho de uma fase anterior.
 - **Contadores persistidos.** `Devoluções` e `Conflitos` ficam na seção `Paralelismo` e são atualizados no momento em que acontecem, porque o log do passo 8 os lê depois de pausas e retomadas.
 
 ## Conferir antes de começar
@@ -61,7 +61,7 @@ Este contrato vence `sdd-executar-task` onde os dois divergem.
 - Dependência numa task da mesma raia está satisfeita quando a branch tem o commit `SDD-Task` dela; dependência de fundação já está na base. A task anterior continua na raiz, e não em `done/`, até a integração.
 - Grave somente: código dentro do `Alcance` da raia, no worktree; e as subtarefas e o `## Handoff` das próprias tasks, no caminho absoluto do checkout principal. Manifesto, outras tasks, checkpoint, snapshot, `workflow.md`, código do checkout principal e outros worktrees ficam como estão.
 - Commite cada task depois que as verificações dela passarem, com `git -C [worktree] add` e `git -C [worktree] commit`: `feat([slug]): TXX — [título]`, com o trailer `SDD-Task: [slug]/TXX`. Sem push, merge, rebase, troca de branch ou `stash`.
-- As subtarefas e o `## Handoff` ficam no checkout principal, fora dos commits da raia; o hash do commit de cada task vai no retorno, e a sessão coordenadora o registra.
+- As subtarefas e o `## Handoff` ficam no checkout principal, fora dos commits internos da branch temporária da raia (para evitar colisão entre raias simultâneas), e entram no commit da branch da feature ao integrar a raia na seção 5; o hash do commit de cada task vai no retorno, e a sessão coordenadora o registra.
 - Comando de verificação prescrito que já falha na base, por causa fora do `Alcance`, não bloqueia a task: registre a falha preexistente no handoff, rode um comando equivalente que exercite os mesmos testes e informe os dois no retorno.
 - Arquivo que build ou teste gera e que não entra no commit é apagado um a um antes do retorno, de modo que `git -C [worktree] status --porcelain` termine vazio.
 - O que depende de outra raia é programado contra o contrato congelado, com dados fictícios, e cada item simulado vai ao handoff com o que falta para ligá-lo de verdade.
@@ -87,25 +87,29 @@ A sessão coordenadora não edita código nem roda build ou testes no checkout p
 
 ## 5. Integrar
 
-Uma raia por vez, no checkout principal. Antes do merge, grave na seção `Paralelismo` a raia como `integrando`, com o commit de topo da branch:
+Uma raia por vez, no checkout principal:
 
-```bash
-git merge --squash sdd-raia/[slug]/[raia]
-git commit -m "feat([slug]): raia [raia] (TXX, TYY)" -m "SDD-Raia: [slug]/[raia]"
-```
+1. Grave na seção `Paralelismo` de `tasks.md` a raia como `integrando [commit de topo]`.
+2. Rode o squash da branch da raia (até o último commit aprovado quando alguma task foi destinada ao fecho, não do topo):
 
-Raia com task destinada ao fecho integra só até o último commit aprovado: faça o squash desse commit, não do topo.
+   ```bash
+   git merge --squash sdd-raia/[slug]/[raia]
+   ```
 
-Conflito é sinal de que o recorte errou a premissa de arquivos disjuntos: resolva-o aqui preservando os dois lados, registre em `Problemas e soluções` e some um em `Conflitos`. Conflito cuja solução pede escolha de design vai ao usuário como desvio, com as alternativas; `git reset --merge` desfaz o merge enquanto a decisão não vem.
+   Conflito é sinal de que o recorte errou a premissa de arquivos disjuntos: resolva-o aqui preservando os dois lados, registre em `Problemas e soluções` e some um em `Conflitos`. Conflito cuja solução pede escolha de design vai ao usuário como desvio, com as alternativas; `git reset --merge` desfaz o merge enquanto a decisão não vem.
+3. Rode build e testes do conjunto integrado, serializados. Falha aqui é defeito de integração: corrija no checkout principal e some um em `Conflitos`; falha que pede escolha de design vai ao usuário como desvio. Siga somente com a validação passando.
+4. Aplique o passo 7 do `SKILL.md` a cada task integrada (mover para `done/` com handoff, atualizar `tasks.md` — links, `Estado`, `fim` e `Paralelismo` para `integrada (raia [commit de topo])` —, atualizar `workflow.md`, `checkpoint.json` e `snapshot-contexto.md` quando a fronteira atingir o limiar de pausa, e reportar progresso).
+5. Faça stage do código integrado **e de todos os artefatos das specs da feature** conforme `## Commits parciais` de `references/repositorio-git.md` da skill `sdd-orquestrar-fluxo` e commite:
 
-Depois de cada commit de raia, nesta ordem:
+   ```bash
+   git commit -m "feat([slug]): raia [raia] (TXX, TYY)" -m "SDD-Raia: [slug]/[raia]"
+   ```
 
-1. Rode build e testes do conjunto integrado, serializados. Falha aqui é defeito de integração: corrija no checkout principal, num commit novo com o trailer `SDD-Raia: [slug]/[raia]`, e some um em `Conflitos`; falha que pede escolha de design vai ao usuário como desvio. Os itens seguintes só rodam com a validação passando.
-2. Grave o commit da raia e o estado `integrada` na seção `Paralelismo` e aplique o passo 7 do `SKILL.md` a cada task integrada: mover para `done/`, manifesto, `fim` em `Estado`, relatório de progresso.
-3. Remova o worktree e a branch da raia (`git worktree remove [caminho]`, `git branch -D sdd-raia/[slug]/[raia]`) só quando as duas valem: o topo da branch é o commit gravado em `integrando`, e `git -C [worktree] status --porcelain` está vazio. Sem isso, preserve os dois e informe o que restou.
-4. Faça a pausa de sessão de [continuidade-sessao.md](continuidade-sessao.md), com a próxima raia a integrar ou o fecho como próximo passo.
+   Se precisar de commit posterior de correção de integração, use o trailer `SDD-Raia: [slug]/[raia]` e inclua nele também os artefatos das specs atualizados.
+6. Remova o worktree e a branch da raia (`git worktree remove [caminho]`, `git branch -D sdd-raia/[slug]/[raia]`) só quando as duas valem: o topo da branch da raia é o commit gravado em `integrando`, e `git -C [worktree] status --porcelain` está vazio. Sem isso, preserve os dois e informe o que restou.
+7. Faça a pausa de sessão de [continuidade-sessao.md](continuidade-sessao.md), com a próxima raia a integrar ou o fecho como próximo passo. Se a pausa gravar novo snapshot ou checkpoint após o commit e o usuário quiser salvar para continuar em outra máquina, commite essas atualizações por `## Commits parciais`.
 
-**Concluído quando:** toda raia tem um commit com `SDD-Raia: [slug]/[raia]` e validação passando, e nenhum worktree de raia totalmente integrada resta.
+**Concluído quando:** toda raia tem um commit com `SDD-Raia: [slug]/[raia]` contendo código e specs, validação passando e nenhum worktree de raia totalmente integrada resta.
 
 ## 6. Fecho
 
@@ -118,7 +122,7 @@ Com `Decisão: paralelo` e trabalho em curso, reconcilie antes de despachar qual
 | Evidência | Estado | Ação |
 | --- | --- | --- |
 | `Base das raias` vazia e tasks de fundação pendentes | Fundação em curso | Seguir a seção 1; código não commitado é da task de fundação em andamento |
-| Commit com `SDD-Raia: [slug]/[raia]` na branch da feature | Raia integrada, mesmo sem worktree | Seguir do item que faltou na seção 5; nunca integrar a mesma raia duas vezes |
+| Commit com `SDD-Raia: [slug]/[raia]` na branch da feature | Raia integrada, mesmo sem worktree | Seguir dos itens 6 e 7 da seção 5 (remoção do worktree/branch e pausa); nunca integrar a mesma raia duas vezes |
 | Branch com commits `SDD-Task` depois da base, sem commit de raia, e nenhum executor em execução | Raia entregue | Receber (seção 4) |
 | Executor em `active_work` sem término confirmado | Raia incerta | Conferir o handle. Só com término confirmado, ler os commits e `git -C [worktree] status --porcelain`; mudança não commitada fica como está, e um executor novo é lançado no mesmo worktree com as tasks sem commit, avisado dela |
 | `Base das raias` gravada, sem branch nem worktree da raia | Raia não aberta | Abrir (seção 2) a partir da `Base das raias` |

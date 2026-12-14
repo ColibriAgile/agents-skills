@@ -32,7 +32,7 @@ Conte em tasks: `total` é o número de tasks do plano; `caminho crítico` é fu
 - o caminho crítico é no máximo dois terços do total;
 - pelo menos duas raias têm duas tasks ou mais, porque raia de uma task pequena não paga o custo de abrir e integrar um worktree.
 
-Fora disso, recomende `sequencial`. Declare o custo junto da recomendação: cada executor carrega as fontes de novo, então o gasto de tokens cresce com o número de raias; o modo cria commits locais na branch da feature, um por task dentro de cada raia e um por raia integrada; e a integração pode expor conflito que o recorte não previu.
+Fora disso, recomende `sequencial`. Declare o custo junto da recomendação: cada executor carrega as fontes de novo, então o gasto de tokens cresce com o número de raias; o modo cria commits locais na branch da feature (um por task de fundação ou fecho e um por raia integrada, incluindo os artefatos das specs em `tasks/prd-[slug]/`, além dos commits internos nos worktrees das raias); e a integração pode expor conflito que o recorte não previu.
 
 ## Registrar
 
