@@ -9,6 +9,7 @@ Regra de ouro: use o nome da coluna **Termo** e, na dúvida, cite a **Classe**.
 | Termo | Classe | Use para | Evite chamar de |
 |---|---|---|---|
 | **Etiqueta** (tag) | `.cm-tag` + `--success`, `--warning`, `--danger`, `--muted`, `--solid` | Estado curto, módulo, chave, local. | pílula, label, badge, chip |
+| **Etiqueta de novidade na lateral** | `.cm-nav__badge.cm-nav__badge--new` | Destacar item recém-lançado no menu lateral (ex.: "Novo"), só enquanto for novidade; texto em `--cm-font`, sem caixa alta | pílula, badge, chip |
 | Opção sim/não | `.cm-tag` com `bi-check-circle-fill`; `.cm-tag--off` com `bi-x-circle` | Mostrar opção ligada ou desligada de um registro | — |
 | Etiqueta-filtro | `.cm-tag-filter` (`.is-active`) | Contagem que também filtra a lista | — |
 | Selo | `.ct-tag` (perfil Operação) | Mesmo papel da etiqueta nas telas de toque. Só existe no perfil Operação; o admin usa a etiqueta | — |

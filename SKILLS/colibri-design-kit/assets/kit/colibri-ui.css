@@ -191,6 +191,7 @@ pre.log,
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 auto;
     min-width: 20px;
     height: 20px;
     margin-left: auto;
@@ -201,6 +202,14 @@ pre.log,
     font: 600 11px/1 var(--cm-mono);
 }
 .cm-nav__badge--alert { color: #0c3657; background: #ffd480; }
+.cm-nav__badge--new {
+    padding: 0 7px;
+    color: #0c4a2d;
+    background: #d6f5e3;
+    font-family: var(--cm-font);
+    font-weight: 600;
+    white-space: nowrap;
+}
 .cm-nav__external {
     margin-left: auto;
     font-size: 11px;

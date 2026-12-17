@@ -4,7 +4,9 @@ Procedimento do verbo `aderencia`. Mede quanto o código de UI e a aplicação e
 
 A avaliação é somente leitura. A única gravação é o relatório `docs/design/ADERENCIA.md`. Para julgar só o que uma mudança causou (branch, PR ou trabalho local), use o verbo `revisar` ([`./revisar.md`](./revisar.md)), que aplica esta mesma rubrica ao diff.
 
-## Rubrica v33
+## Rubrica v34
+
+Mudanças desde a v33 (17/12/2026): S2 passa a cobrir a etiqueta de novidade na lateral (`.cm-nav__badge.cm-nav__badge--new`, em `--cm-font`, caixa de frase e temporária).
 
 Mudanças desde a v32 (13/12/2026): O15, O16 e O17 novos, para o diálogo do POS no Avalonia (regra do diálogo do POS, regra da dica de atalho e regra do teclado do diálogo do POS), com a regra de perfil na seção "Aplicação desktop (Avalonia)" e as buscas em `.cs` e `.axaml`. Escopo: só em janela que herda de `DialogoPos` ou tem a classe `dialogo-pos`, ou em diálogo próprio que abre sobre o POS; n/a nos demais.
 
@@ -78,7 +80,7 @@ Projeto com `*.axaml` ou janelas Avalonia em C# e o tema `CoLib.Ui.Avalonia` (se
 | ID | Item | Verif. |
 |---|---|---|
 | S1 | Shell `.cm-shell`: lateral com nome do produto sem ícone, recolher e grupos; barra superior de 56 px com título, alternância de tema, idioma e acesso; primeiro elemento da página é o `.cm-skip` "Pular para o conteúdo", que leva a `#conteudo` (`.cm-content` com `tabindex="-1"`). | E, N |
-| S2 | Lateral: versão completa com o build, centralizada no rodapé; rótulos completos em uma linha; texto em branco gelo sem contorno nem sombra; degradê intacto. | E, N |
+| S2 | Lateral: versão completa com o build, centralizada no rodapé; rótulos completos em uma linha; etiqueta de novidade na lateral em `.cm-nav__badge.cm-nav__badge--new` (`--cm-font`, caixa de frase, temporária); texto em branco gelo sem contorno nem sombra; degradê intacto. | E, N |
 | S3 | Marca-d'água: `.cm-page--home` em exatamente uma página, a inicial. | E |
 | S4 | Tela de entrada e páginas de erro em `.cm-login` com `colibri-marca.svg`, sem degradê e sem marca-d'água. n/a sem essas telas. | E |
 | S5 | Responsivo: lateral sobre o conteúdo até 920 px, Esc fecha; páginas sem quebra em 1440, 1920 e ~900 px. | N |
