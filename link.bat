@@ -7,56 +7,18 @@ set "BASE_CODEX=%USERPROFILE%\.codex"
 set "BASE_CLAUDE=%USERPROFILE%\.claude"
 set "SOURCE_FILE=%BASE_SOURCE%RTK-PWSH.md"
 
-call :CreateJunction "%BASE_COPILOT%" "INSTRUCTIONS" "instructions"
-call :CreateJunction "%BASE_COPILOT%" "AGENTS"       "agents"
-
 call :RemoveJunction "%BASE_COPILOT%" "SKILLS"
 call :RemoveJunction "%BASE_CODEX%"   "SKILLS"
 call :RemoveJunction "%BASE_CLAUDE%"  "SKILLS"
-
-if exist "%BASE_CLAUDE%\" (
-    call :CreateJunction "%BASE_CLAUDE%" "INSTRUCTIONS" "instructions"
-    call :CreateJunction "%BASE_CLAUDE%" "AGENTS"       "agents"
-)
 
 call :CreateSymlink "%USERPROFILE%\.claude"
 call :CreateSymlink "%USERPROFILE%\.codex"
 call :CreateSymlink "%USERPROFILE%\.copilot"
 
 echo.
-echo Todas as junctions e links foram criados.
+echo Todos os links foram criados.
 pause
 exit /b
-
-
-:CreateJunction
-set "BASE=%~1"
-set "SOURCE=%BASE_SOURCE%%~2"
-set "TARGET=%BASE%\%~3"
-
-echo.
-echo ========================================
-echo Origem : %SOURCE%
-echo Destino: %TARGET%
-
-REM Garante que o diretório base exista
-if not exist "%BASE%" (
-    mkdir "%BASE%"
-)
-
-REM Remove destino existente
-if exist "%TARGET%" (
-    echo Removendo destino existente...
-    rmdir "%TARGET%" 2>nul
-    if exist "%TARGET%" (
-        rmdir /s /q "%TARGET%"
-    )
-)
-
-REM Cria junction
-mklink /J "%TARGET%" "%SOURCE%"
-
-goto :eof
 
 
 :RemoveJunction
