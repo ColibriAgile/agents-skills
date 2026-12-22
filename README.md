@@ -229,5 +229,3 @@ Cria `agents/openai.yaml` (com `allow_implicit_invocation: false`) em cada skill
 - **Motor**: `engine/link-skills.mjs` é uma cópia do arquivo do repositório
   [herdr-mods](https://github.com/dougcunha/herdr-mods). Não edite a cópia. Mude o arquivo lá e rode
   `npm run engine:sync -- <pasta do clone do herdr-mods>`. O teste `tests/engine.test.mjs` confere o hash.
-- O `link.bat` cria links do `RTK-PWSH.md` em `~/.claude`, `~/.codex` e `~/.copilot`, e remove as junctions antigas de
-  `SKILLS`. Ele não gerencia skills.
