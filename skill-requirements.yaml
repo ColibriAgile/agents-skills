@@ -44,6 +44,14 @@ skills:
     notes:
       - O gh precisa estar autenticado com permissão para disparar workflows e ler artefatos do repositório.
       - O MCP do Atlassian precisa do conector v2 (discover e execute*), com permissão de escrita no Jira.
+  # SKILLS/sdd-hotfix/SKILL.md, passos 1 a 9; references/criar-chamado.md. Lê os IDs dos campos em SKILLS/colibri-refinar-tarefa/SKILL.md e SKILLS/colibri-notas-release/SKILL.md.
+  sdd-hotfix:
+    tools: [Git, GitHub CLI, MCP Atlassian, MCP Slack]
+    notes:
+      - O gh precisa estar autenticado com permissão para fazer merge em production* e push na master.
+      - O MCP do Atlassian precisa do conector v2 (discover e execute*), com permissão para criar chamados e versões no Jira.
+      - O MCP do Slack só é necessário quando o pedido traz o link de uma thread.
+      - Usa colibri-refinar-tarefa e colibri-campos-release (bundle release) e sugere sdd-triar (bundle sdd).
   # SKILLS/colibri-testar-pacote/SKILL.md, passos 1 a 6; scripts/aplicar-pacote.ps1. Lê o mapa de pacotes em SKILLS/colibri-deploy-producao/references/pipeline-colibri.md.
   colibri-testar-pacote:
     platforms: [win32]
