@@ -262,6 +262,7 @@ O tema escuro é o mesmo sistema com outros valores de token: nenhuma regra, med
 - **Lista de ajustes com unidade** (ex.: os tempos de tela): os ajustes de um mesmo tipo ficam num grupo só, com um Salvar para todos, e cada ajuste ocupa uma linha `.cm-setting` dentro de `.cm-settings`. À esquerda, o título (`.cm-setting__title`, que é o rótulo do campo) e a explicação (`.cm-setting__hint`, ligada ao campo por `aria-describedby`). À direita, o campo com a unidade unida a ele (`.cm-setting__control` em `.cm-input-group`, com a unidade em `.cm-input-addon`, ex.: "segundos") e o número em mono, alinhado à direita. O aviso da linha vai embaixo dela, na largura toda (`.cm-setting__extra`), e as linhas são separadas por divisor. Ajuste novo do mesmo tipo entra no mesmo grupo.
 - **Estado:** conexões e situações usam `.cm-notice` (neutro, `--success`, `--warning`, `--danger`); erros bloqueantes usam `.cm-alert`. Contagens de resumo viram `.cm-tag` no cabeçalho da seção — e, quando fizer sentido, `.cm-tag-filter` para filtrar a lista. Nunca cartões de métrica.
 - **Cartões** (`.cm-cards` / `.cm-card`): apenas na página inicial e em resumos de poucos fatos. Pequenos e informativos: ícone + título + etiqueta de estado, um valor e no máximo uma linha de apoio. Cartão que leva a outra página é um link inteiro, com chevron.
+- **Página inicial (Início):** abre direto nos cartões de resumo, sem texto de explicação no topo (`.cm-toolbar` só com `.cm-section__hint--toolbar`) nem título de seção (`.cm-section__head` / `.cm-section__title`, como "Agora" ou "Resumo") acima dos cartões — os próprios cartões devem ser autoexplicativos. Seções complementares abaixo dos cartões mantêm o título de seção normalmente.
 - **Marca na página inicial** (`.cm-page--home`): toda aplicação Colibri exibe, **somente na página inicial**, o colibri colorido (`logos/colibri-colorido.svg`) como marca-d'água — é o elemento que identifica a linha visual entre os produtos. Basta acrescentar a classe ao contêiner da página: `<div class="cm-page cm-page--home">`. O CSS do kit fixa a marca no canto inferior direito da janela, com 12% de opacidade, até 540 px (42% da largura em janelas menores), atrás do conteúdo e sem receber cliques.
   - Use o SVG do kit sem alterar cores, proporção, opacidade, posição ou tamanho; não troque por PNG nem pela marca de outro produto.
   - Com `<img>` ou `<svg>` inline no lugar do pseudo-elemento, reproduza exatamente as mesmas regras (`position: fixed`, `opacity: .12`, `pointer-events: none`, `aria-hidden="true"`, atrás do conteúdo).
@@ -399,6 +400,7 @@ Bootstrap Icons em fonte local (`.bi`). Um ícone por item de menu e por ação;
 **Não faça**
 
 - Página com cara de promocional: heroes, subtítulos decorativos, eyebrows.
+- Texto de explicação no topo ou título de seção acima dos cartões na página inicial (Início): os cartões abrem a página e devem ser autoexplicativos.
 - Cartões de métrica, cartões em excesso ou cartões dentro de cartões para dados comparáveis.
 - Interface espaçosa a ponto de esconder informação útil na primeira tela.
 - Botões soltos lado a lado, ícones dentro de botões de grupo ou duas setas de ordenação.

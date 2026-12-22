@@ -79,6 +79,10 @@ Kit da linha visual comum das aplicações Colibri, para adotar em qualquer uma 
 
 Mais recente no topo. Todos os arquivos do kit são mantidos à mão.
 
+- **21/12/2026 (página inicial direto nos cartões):** na página inicial (Início, `.cm-page--home`), não há necessidade de texto de explicação no topo nem título de seção acima dos cartões de resumo.
+  - **Regra:** a página inicial abre direto nos cartões (`.cm-cards`), sem `.cm-toolbar` só com explicação (`.cm-section__hint--toolbar`) nem `.cm-section__head` / `.cm-section__title` acima deles — os próprios cartões devem ser autoexplicativos. Seções complementares abaixo dos cartões mantêm o título de seção normalmente.
+  - **Implementação:** `DESIGN.md` (seções 6 e 8), item `P1` e busca da rubrica v35 em `references/aderencia.md` e checklist de `references/mapeamento-impeccable.md`.
+
 - **17/12/2026 (etiqueta de novidade na lateral):** destaca itens recém-lançados na navegação lateral sem quebrar a largura nem o contraste sobre o degradê.
   - **Regra:** etiqueta de novidade no fim do item da lateral usa `.cm-nav__badge.cm-nav__badge--new` (ex.: "Novo"), em `--cm-font`, caixa de frase (nunca caixa alta), com cores fixas nos dois temas (a lateral mantém o degradê nos dois temas), exibida apenas enquanto o item for novidade.
   - **Implementação:** `colibri-ui.css` (`.cm-nav__badge` com `flex: 0 0 auto` e `.cm-nav__badge--new`), `DESIGN.md` (seção 5, "Lateral"), `exemplo.html`, `GLOSSARIO.md`, `glossario.html`, item `S2` da rubrica v34 em `references/aderencia.md` e checklist de `references/mapeamento-impeccable.md`.

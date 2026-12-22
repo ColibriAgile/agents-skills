@@ -4,7 +4,9 @@ Procedimento do verbo `aderencia`. Mede quanto o código de UI e a aplicação e
 
 A avaliação é somente leitura. A única gravação é o relatório `docs/design/ADERENCIA.md`. Para julgar só o que uma mudança causou (branch, PR ou trabalho local), use o verbo `revisar` ([`./revisar.md`](./revisar.md)), que aplica esta mesma rubrica ao diff.
 
-## Rubrica v34
+## Rubrica v35
+
+Mudanças desde a v34 (21/12/2026): P1 passa a cobrir a página inicial (`.cm-page--home`) abrindo direto nos cartões de resumo, sem texto de explicação no topo nem título de seção acima deles, com a busca correspondente.
 
 Mudanças desde a v33 (17/12/2026): S2 passa a cobrir a etiqueta de novidade na lateral (`.cm-nav__badge.cm-nav__badge--new`, em `--cm-font`, caixa de frase e temporária).
 
@@ -90,7 +92,7 @@ Projeto com `*.axaml` ou janelas Avalonia em C# e o tema `CoLib.Ui.Avalonia` (se
 
 | ID | Item | Verif. |
 |---|---|---|
-| P1 | A página não repete o título nem põe subtítulo: a barra superior nomeia a tarefa. | E |
+| P1 | A página não repete o título nem põe subtítulo: a barra superior nomeia a tarefa. Na página inicial (`.cm-page--home`), abre direto nos cartões de resumo, sem texto de explicação no topo (`.cm-toolbar` só com `.cm-section__hint--toolbar`) nem título de seção (`.cm-section__head` / `.cm-section__title`) acima dos cartões — eles devem ser autoexplicativos. | E |
 | P2 | Primeira linha `.cm-toolbar`: busca ou contexto à esquerda; estado e grupo de ações à direita. | E |
 | P3 | Seções com `.cm-section__head` (título, contagem, ferramentas), dentro de uma raiz `.cm-page`: o elemento raiz da página leva `class="cm-page …"` e as barras, seções, cartões e tabelas são filhos diretos dele (ou de um `.cm-section`), nunca embrulhados num contêiner sem `.cm-page` (a raiz só com a classe do projeto perde o `gap` de 20 px e as seções colam). Na parte N, meça os 20 px entre os blocos. | E, N |
 | P4 ★ | Registro de produto: nenhum cartão de métrica, hero, eyebrow ou subtítulo decorativo; cartões só na inicial e em resumos de poucos fatos; contagens como `.cm-tag`. | E, N |
@@ -212,6 +214,7 @@ Busque no código de UI do projeto, excluindo a pasta copiada do kit (`colibri-u
 - T1: `font-family`
 - T4: `text-transform:\s*uppercase|\buppercase\b`
 - S3: `cm-page--home`
+- P1: em páginas com `cm-page--home`, `.cm-section__hint--toolbar` numa `.cm-toolbar` sem busca nem ações, ou `.cm-section__head` / `.cm-section__title` imediatamente acima de `.cm-cards`
 - P3: `className="[^"]*"` ou `class="[^"]*"` do elemento raiz de cada página, sem `cm-page` (`<section className="dc-` sem `cm-page`); confira também o contêiner que a rota monta em volta (`PaginaDoAdmin`), que pode já ser `.cm-page`: o `gap` só alcança os filhos diretos
 - P6: `Seções desta página|aria-label="Se[cç][oõ]es|href="#[a-z-]+"[^>]*class="cm-link"|cm-section__title` (atalhos de seção no topo, título de assunto com os grupos dentro) e `segundos|minutos|(s)|(min)` em rótulo de campo (unidade no rótulo, não no sufixo)
 - K3: `rowAlternationEnabled|table-striped|striped|showBorders`; em `.axaml`, `AlternatingRowBackground|GridLinesVisibility="(All|Vertical)"|Selector="DataGrid(Cell|ColumnHeader|Row)?["\s:]` fora da `_lib` e a ausência de `TemaColibri.DataGrid.axaml` num `App.axaml` com `DataGrid`
