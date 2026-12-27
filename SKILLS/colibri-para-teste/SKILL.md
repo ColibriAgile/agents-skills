@@ -1,6 +1,6 @@
 ---
 name: colibri-para-teste
-description: 'Passa uma tarefa do Jira para teste ao final da sessão: valida a tarefa, confere a versão do pacote com a do Jira, envia o código, dispara o build, comenta com o link do pacote e move a tarefa para Ready to test.'
+description: 'Passa uma tarefa do Jira para teste ao final da sessão: valida a tarefa, confere a versão do pacote com a do Jira, faz o merge de todas as branches da sessão na principal, dispara o build de cada projeto alterado que o roteiro de teste usa, comenta com os links dos pacotes e move a tarefa para Ready to test.'
 argument-hint: '[CHAVE-123] [@usuário a mencionar no comentário]'
 disable-model-invocation: true
 ---
@@ -65,9 +65,31 @@ As operações `listJiraIssueTransitions`, `getJiraBoardSprintData`, `getJiraPro
 
 *Pronto quando:* o status é um status de entrada, e cada outro item está correto, gravado ou aceito como pendência.
 
-## Passo 2: Conferir a versão do pacote
+## Passo 2: Levantar as branches, os projetos e o roteiro
+
+A sessão pode alterar mais de 1 repositório e criar mais de 1 branch em cada um. Este passo faz a lista completa. Os passos 3 a 6 trabalham sobre esta lista, não só sobre a branch atual.
+
+1. Liste os **repositórios da sessão**: o diretório atual e cada repositório em que a sessão editou arquivo ou fez commit. Em cada um, a branch principal é `main` ou `master`, a que existe no `origin`.
+2. Em cada repositório, liste as **branches da sessão**. Uma branch é da sessão quando 1 destes itens é verdadeiro:
+   - a sessão criou a branch (`git switch -c`, `git checkout -b`, `git worktree add`, subagente com `isolation: worktree`);
+   - a branch é a branch atual e não é a principal;
+   - `git log <principal>..<branch> --grep <CHAVE>` mostra commits da tarefa.
+
+   Use `git branch --no-merged <principal>` e `git worktree list` para achar as candidatas. Se uma branch candidata não tem prova de que é da sessão, **pergunte**.
+3. Em cada repositório, liste os **projetos alterados**: os arquivos de `git diff --name-only <principal>...<branch>` de cada branch da sessão, mais as alterações sem commit. O projeto de um arquivo é a pasta do `.csproj`, `package.json` ou equivalente mais próximo do arquivo.
+4. Escreva o **roteiro de teste**: os itens de "O que testar" do passo 7. Escreva 1 item por comportamento que a sessão mudou, ligado aos critérios de aceite da tarefa.
+5. Monte a **lista de pacotes**: cada projeto alterado que 1 item do roteiro ou mais usa. O QA instala esse projeto para fazer o teste.
+   - Um projeto alterado que o roteiro não usa (testes, documentação, ferramentas de build) fica fora da lista. O relatório cita esse projeto.
+   - Um projeto que o roteiro usa sem alteração na sessão fica fora da lista. O QA usa o pacote que já existe.
+   - Se um item do roteiro precisa de um projeto alterado e o projeto não tem build, **pergunte**.
+
+*Pronto quando:* há a lista de repositórios, as branches da sessão em cada um, os projetos alterados, o roteiro de teste e a lista de pacotes.
+
+## Passo 3: Conferir a versão do pacote
 
 O pacote sai com a versão do Jira. O build lê os 3 primeiros números da versão no `versao.ini` do commit enviado, e o 4º número vem da execução. Por isso a conferência acontece antes do push.
+
+Faça os itens abaixo em cada repositório com projeto na lista de pacotes. Leia os `versao.ini` com as alterações das branches da sessão.
 
 1. Pule o passo se a tarefa não tem `fixVersions` (a Versão ficou como pendência no passo 1). Guarde o motivo para o relatório.
 2. Procure os `versao.ini` em `_build/`, `.build/` e nas subpastas delas (ex.: `.build/app/`, `_build/scripts/`). Os `versao.ini` em `_lib/` e nos submódulos são versões de bibliotecas: eles ficam fora.
@@ -83,46 +105,45 @@ O pacote sai com a versão do Jira. O build lê os 3 primeiros números da vers�
 
 *Pronto quando:* cada pacote ligado a uma versão do Jira tem o `versao.ini` igual a ela, e a versão conferida de cada pacote está guardada; ou o passo foi pulado com o motivo guardado.
 
-## Passo 3: Decidir o destino da branch
+## Passo 4: Commit, merge e push
 
-1. Leia a branch atual com `git branch --show-current`. A branch principal é `main` ou `master`, a que existe no `origin`.
-2. Se a branch atual é a principal, vá ao passo 4.
-3. Se não é, **pergunte**:
-   - **Merge e apagar:** merge da branch na principal, push da principal e remoção da branch local e da remota.
-   - **Push da branch:** push só da branch atual.
+O merge de **todas** as branches da sessão na principal é obrigatório. A skill não oferece push só da branch. Deixe uma branch fora do merge só quando o usuário pede isso de forma explícita. Nesse caso, o relatório cita a branch.
 
-*Pronto quando:* a branch de destino do push é conhecida.
+Faça os itens abaixo em cada repositório da sessão:
 
-## Passo 4: Commit e push
+1. Em cada branch da sessão com alterações em `git status --porcelain`, faça o commit nessa branch. Numa worktree, faça o commit dentro da pasta da worktree. O título e o idioma seguem o `git log -8 --format=%s`. A mensagem é conventional commit, com 1 linha em branco entre o título e os bullets. Os hooks rodam sempre: um hook com falha para a skill.
+2. `git fetch origin`, `git switch <principal>` e `git pull --ff-only`. Se a principal está numa worktree, faça o merge nessa worktree.
+3. Faça `git merge <branch>` para cada branch da sessão, 1 de cada vez. Se um merge tem conflito, faça `git merge --abort` e pare. O relatório cita as branches com merge feito e a branch com conflito.
+4. Leia de novo os `versao.ini` do passo 3. Se os merges mudaram um valor conferido, mostre a diferença e **pergunte** com as opções do item 6 do passo 3. A correção do `versao.ini` entra num commit na principal.
+5. `git push` da principal.
+6. Se o push é recusado por não ser fast-forward, faça `git pull --rebase` e o push de novo. Se o rebase tem conflito, faça `git rebase --abort` e pare. Outra recusa (permissão, branch protegida): mostre a saída e pare.
+7. Remova cada branch da sessão:
+   1. Se a branch tem worktree, `git worktree remove <pasta>`.
+   2. `git branch -d <branch>` e `git push origin --delete <branch>`. Se o `-d` recusa, mostre `git log <principal>..<branch>` e **pergunte**. A resposta `remote ref does not exist` quer dizer que a branch remota já não existe.
+8. Guarde o SHA enviado: `git rev-parse HEAD`.
 
-1. Se `git status --porcelain` mostra alterações, faça o commit na branch atual. O título e o idioma seguem o `git log -8 --format=%s`. A mensagem é conventional commit, com 1 linha em branco entre o título e os bullets. Os hooks rodam sempre: um hook com falha para a skill.
-2. Com **Push da branch:** `git push`. Sem upstream, `git push -u origin <branch>`.
-3. Com **Merge e apagar:**
-   1. `git fetch origin`, `git switch <principal>` e `git pull --ff-only`.
-   2. `git merge <branch>`. Se o merge tem conflito, faça `git merge --abort`, volte para a branch e pare.
-   3. Leia de novo os `versao.ini` do passo 2. Se o merge mudou um valor conferido, mostre a diferença e **pergunte** com as opções do item 6 do passo 2. A correção do `versao.ini` entra num commit na principal.
-   4. `git push`.
-   5. `git branch -d <branch>` e `git push origin --delete <branch>`. Se o `-d` recusa, mostre `git log <principal>..<branch>` e **pergunte**. A resposta `remote ref does not exist` quer dizer que a branch remota já não existe.
-4. Se o push é recusado por não ser fast-forward, faça `git pull --rebase` e o push de novo. Se o rebase tem conflito, faça `git rebase --abort` e pare. Outra recusa (permissão, branch protegida): mostre a saída e pare.
-5. Guarde o SHA enviado: `git rev-parse HEAD`.
+*Pronto quando:* em cada repositório da sessão, `git status -sb` mostra a principal sem commits à frente do `origin`, e `git branch --no-merged <principal>` não mostra branch da sessão.
 
-*Pronto quando:* `git status -sb` mostra a branch de destino sem commits à frente do `origin`.
+## Passo 5: Disparar os builds
 
-## Passo 5: Disparar o build
+Cada projeto da lista de pacotes precisa de 1 execução de build com `success` no SHA enviado do repositório dele. Faça os itens abaixo em cada repositório com projeto na lista:
 
-1. Leia `.github/workflows/*.yml`. Os candidatos são os workflows de build com `workflow_dispatch` ou com `on.push` para a branch de destino. Ignore deploy, limpeza e análise.
-2. Se há mais de 1 candidato, **pergunte** qual é o build da tarefa.
-3. Se o workflow tem `on.push` para a branch de destino, o push já disparou o build. Procure a execução com `gh run list --workflow <arquivo> --commit <SHA> --json databaseId,url,status`. A execução leva alguns segundos para aparecer: repita a busca a cada 10 segundos, por até 2 minutos. Cada execução nova aumenta o 4º número da versão do pacote, por isso a skill usa esta execução e não dispara outra.
-4. Se o workflow não tem `on.push` para a branch, ou a busca do item 3 termina sem execução, dispare: `gh workflow run <arquivo> --ref <branch de destino>`. O disparo exige `workflow_dispatch` no workflow. Depois, repita a busca do item 3 até a execução aparecer.
-5. Espere o fim com `gh run watch <id> --exit-status`. Os runners podem ficar na fila: rode a espera em segundo plano ou repita a espera até o fim da execução.
-6. Se a execução falha:
+1. Leia `.github/workflows/*.yml`. Os candidatos são os workflows de build com `workflow_dispatch` ou com `on.push` para a principal. Ignore deploy, limpeza e análise.
+2. Ligue cada projeto da lista ao workflow que gera o pacote dele. Use o projeto ou a solution que o workflow compila, o `on.push.paths` e o nome do artefato. Um workflow que gera o pacote de 2 projetos da lista roda 1 vez só.
+3. Se um projeto tem mais de 1 candidato ou nenhum, **pergunte** qual é o build do projeto.
+4. Se o workflow tem `on.push` para a principal, o push talvez já disparou o build. Procure a execução com `gh run list --workflow <arquivo> --commit <SHA> --json databaseId,url,status`. A execução leva alguns segundos para aparecer: repita a busca a cada 10 segundos, por até 2 minutos. Cada execução nova aumenta o 4º número da versão do pacote, por isso a skill usa esta execução e não dispara outra.
+5. Se o workflow não tem `on.push` para a principal, ou a busca do item 4 termina sem execução, dispare: `gh workflow run <arquivo> --ref <principal>`. O disparo exige `workflow_dispatch` no workflow. Depois, repita a busca do item 4 até a execução aparecer.
+6. Espere o fim de todas as execuções com `gh run watch <id> --exit-status`. Rode as esperas em segundo plano e em paralelo. Os runners podem ficar na fila: repita a espera até o fim de cada execução.
+7. Se uma execução falha:
    - Leia `gh run view <id> --log-failed`.
    - Se a falha é do runner (`MSB4166`, `SDK Resolver Failure`, runner perdido), rode `gh run rerun <id> --failed` 1 vez e espere de novo.
    - Outra falha: mostre o erro e pare. A tarefa fica sem comentário e no mesmo status.
 
-*Pronto quando:* a execução do SHA enviado terminou com `success`, e o id e a URL dela estão guardados.
+*Pronto quando:* cada projeto da lista de pacotes tem 1 execução com `success`, e o id e a URL de cada execução estão guardados.
 
 ## Passo 6: Obter o link do pacote
+
+Faça os itens abaixo para cada execução do passo 5. Rode os comandos `gh` na pasta do repositório da execução.
 
 1. Leia os artefatos da execução: `gh api repos/{owner}/{repo}/actions/runs/<id>/artifacts --jq '.artifacts[] | {id, name, expires_at}'`. O `gh` completa `{owner}` e `{repo}` com o repositório atual.
 2. O link de cada artefato é `https://github.com/<owner>/<repo>/actions/runs/<id>/artifacts/<artifact id>`. A versão do pacote está no nome do artefato (por exemplo `col-POS_master_11_2_0_159.zip` → `11.2.0.159`).
@@ -130,10 +151,10 @@ O pacote sai com a versão do Jira. O build lê os 3 primeiros números da vers�
    - um release do SHA enviado: para cada tag de `gh release list --limit 5`, compare `git rev-list -n 1 <tag>` com o SHA (faça `git fetch --tags` antes). O link é o `url` de `gh release view <tag> --json url`;
    - uma página publicada: o `id` do deployment em `gh api "repos/{owner}/{repo}/deployments?sha=<SHA>"`. O link é o `environment_url` do primeiro item de `gh api repos/{owner}/{repo}/deployments/<id>/statuses`.
 4. Se nenhum link existe, **pergunte** ao usuário o link do pacote.
-5. Se a tarefa tem `fixVersions`, confira a versão de cada pacote. Ligue o pacote à versão do Jira do mesmo produto, como no item 4 do passo 2. Compare só os números que o nome da versão tem. Esta conferência é a única para os repositórios sem `versao.ini`.
+5. Se a tarefa tem `fixVersions`, confira a versão de cada pacote. Ligue o pacote à versão do Jira do mesmo produto, como no item 4 do passo 3. Compare só os números que o nome da versão tem. Esta conferência é a única para os repositórios sem `versao.ini`.
 6. Se uma versão é diferente, mostre o pacote, a versão do pacote e a versão do Jira, e pare. A tarefa fica sem comentário e no mesmo status.
 
-*Pronto quando:* há 1 link ou mais, cada um com o nome do pacote, a versão e a data de validade quando o link é um artefato; e cada pacote ligado a uma versão do Jira tem os números dela.
+*Pronto quando:* cada projeto da lista de pacotes tem 1 link, com o nome do pacote, a versão e a data de validade quando o link é um artefato; e cada pacote ligado a uma versão do Jira tem os números dela.
 
 ## Passo 7: Comentar na tarefa
 
@@ -155,8 +176,9 @@ O pacote sai com a versão do Jira. O build lê os 3 primeiros números da vers�
      3. Se ainda não acha, ou se o nome casa com mais de 1 usuário, **pergunte** o nome completo ou o e-mail.
 
      A menção é `<span data-type="mention" data-user-id="<accountId>">@<displayName></span>`. Sem o argumento, tire o parágrafo da menção.
-   - **Validade:** a frase sai quando o link não é um artefato.
-   - **O que testar:** 1 item por comportamento que a sessão mudou, ligado aos critérios de aceite da tarefa. Escreva cada item como uma ação do QA e o resultado esperado.
+   - **Tabela:** 1 linha por pacote da lista de pacotes. A coluna Branch mostra a principal do repositório do pacote.
+   - **Validade:** a frase mostra a data de validade mais próxima entre os artefatos. A frase sai quando nenhum link é um artefato.
+   - **O que testar:** o roteiro de teste do passo 2. Escreva cada item como uma ação do QA e o resultado esperado. Cite o pacote que o item usa.
 2. Publique com `addOrEditJiraIssueComment`, `contentFormat: "html"`.
 
 *Pronto quando:* o Jira retornou o `commentId`.
@@ -177,9 +199,10 @@ Informe ao usuário:
 - a chave da tarefa e o status final;
 - os campos gravados no passo 1 e as pendências aceitas;
 - a versão do Jira e a versão de cada pacote, com o resultado da conferência: igual, `versao.ini` corrigido, Jira corrigido ou passo pulado com o motivo;
-- a branch enviada, o SHA e, com merge, as branches removidas;
-- a URL da execução do build;
-- os links dos pacotes;
+- para cada repositório da sessão: as branches com merge na principal, as branches removidas, as worktrees removidas e o SHA enviado;
+- as branches que ficaram fora do merge por pedido do usuário;
+- para cada projeto da lista de pacotes: a URL da execução do build e o link do pacote;
+- os projetos alterados que ficaram sem build, com o motivo;
 - o link do comentário;
 - o passo em que a skill parou, se parou.
 

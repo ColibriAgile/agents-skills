@@ -4,7 +4,11 @@ Procedimento do verbo `aderencia`. Mede quanto o código de UI e a aplicação e
 
 A avaliação é somente leitura. A única gravação é o relatório `docs/design/ADERENCIA.md`. Para julgar só o que uma mudança causou (branch, PR ou trabalho local), use o verbo `revisar` ([`./revisar.md`](./revisar.md)), que aplica esta mesma rubrica ao diff.
 
-## Rubrica v33
+## Rubrica v35
+
+Mudanças desde a v34 (21/12/2026): P1 passa a cobrir a página inicial (`.cm-page--home`) abrindo direto nos cartões de resumo, sem texto de explicação no topo nem título de seção acima deles, com a busca correspondente.
+
+Mudanças desde a v33 (17/12/2026): S2 passa a cobrir a etiqueta de novidade na lateral (`.cm-nav__badge.cm-nav__badge--new`, em `--cm-font`, caixa de frase e temporária).
 
 Mudanças desde a v32 (13/12/2026): O15, O16 e O17 novos, para o diálogo do POS no Avalonia (regra do diálogo do POS, regra da dica de atalho e regra do teclado do diálogo do POS), com a regra de perfil na seção "Aplicação desktop (Avalonia)" e as buscas em `.cs` e `.axaml`. Escopo: só em janela que herda de `DialogoPos` ou tem a classe `dialogo-pos`, ou em diálogo próprio que abre sobre o POS; n/a nos demais.
 
@@ -78,7 +82,7 @@ Projeto com `*.axaml` ou janelas Avalonia em C# e o tema `CoLib.Ui.Avalonia` (se
 | ID | Item | Verif. |
 |---|---|---|
 | S1 | Shell `.cm-shell`: lateral com nome do produto sem ícone, recolher e grupos; barra superior de 56 px com título, alternância de tema, idioma e acesso; primeiro elemento da página é o `.cm-skip` "Pular para o conteúdo", que leva a `#conteudo` (`.cm-content` com `tabindex="-1"`). | E, N |
-| S2 | Lateral: versão completa com o build, centralizada no rodapé; rótulos completos em uma linha; texto em branco gelo sem contorno nem sombra; degradê intacto. | E, N |
+| S2 | Lateral: versão completa com o build, centralizada no rodapé; rótulos completos em uma linha; etiqueta de novidade na lateral em `.cm-nav__badge.cm-nav__badge--new` (`--cm-font`, caixa de frase, temporária); texto em branco gelo sem contorno nem sombra; degradê intacto. | E, N |
 | S3 | Marca-d'água: `.cm-page--home` em exatamente uma página, a inicial. | E |
 | S4 | Tela de entrada e páginas de erro em `.cm-login` com `colibri-marca.svg`, sem degradê e sem marca-d'água. n/a sem essas telas. | E |
 | S5 | Responsivo: lateral sobre o conteúdo até 920 px, Esc fecha; páginas sem quebra em 1440, 1920 e ~900 px. | N |
@@ -88,7 +92,7 @@ Projeto com `*.axaml` ou janelas Avalonia em C# e o tema `CoLib.Ui.Avalonia` (se
 
 | ID | Item | Verif. |
 |---|---|---|
-| P1 | A página não repete o título nem põe subtítulo: a barra superior nomeia a tarefa. | E |
+| P1 | A página não repete o título nem põe subtítulo: a barra superior nomeia a tarefa. Na página inicial (`.cm-page--home`), abre direto nos cartões de resumo, sem texto de explicação no topo (`.cm-toolbar` só com `.cm-section__hint--toolbar`) nem título de seção (`.cm-section__head` / `.cm-section__title`) acima dos cartões — eles devem ser autoexplicativos. | E |
 | P2 | Primeira linha `.cm-toolbar`: busca ou contexto à esquerda; estado e grupo de ações à direita. | E |
 | P3 | Seções com `.cm-section__head` (título, contagem, ferramentas), dentro de uma raiz `.cm-page`: o elemento raiz da página leva `class="cm-page …"` e as barras, seções, cartões e tabelas são filhos diretos dele (ou de um `.cm-section`), nunca embrulhados num contêiner sem `.cm-page` (a raiz só com a classe do projeto perde o `gap` de 20 px e as seções colam). Na parte N, meça os 20 px entre os blocos. | E, N |
 | P4 ★ | Registro de produto: nenhum cartão de métrica, hero, eyebrow ou subtítulo decorativo; cartões só na inicial e em resumos de poucos fatos; contagens como `.cm-tag`. | E, N |
@@ -210,6 +214,7 @@ Busque no código de UI do projeto, excluindo a pasta copiada do kit (`colibri-u
 - T1: `font-family`
 - T4: `text-transform:\s*uppercase|\buppercase\b`
 - S3: `cm-page--home`
+- P1: em páginas com `cm-page--home`, `.cm-section__hint--toolbar` numa `.cm-toolbar` sem busca nem ações, ou `.cm-section__head` / `.cm-section__title` imediatamente acima de `.cm-cards`
 - P3: `className="[^"]*"` ou `class="[^"]*"` do elemento raiz de cada página, sem `cm-page` (`<section className="dc-` sem `cm-page`); confira também o contêiner que a rota monta em volta (`PaginaDoAdmin`), que pode já ser `.cm-page`: o `gap` só alcança os filhos diretos
 - P6: `Seções desta página|aria-label="Se[cç][oõ]es|href="#[a-z-]+"[^>]*class="cm-link"|cm-section__title` (atalhos de seção no topo, título de assunto com os grupos dentro) e `segundos|minutos|(s)|(min)` em rótulo de campo (unidade no rótulo, não no sufixo)
 - K3: `rowAlternationEnabled|table-striped|striped|showBorders`; em `.axaml`, `AlternatingRowBackground|GridLinesVisibility="(All|Vertical)"|Selector="DataGrid(Cell|ColumnHeader|Row)?["\s:]` fora da `_lib` e a ausência de `TemaColibri.DataGrid.axaml` num `App.axaml` com `DataGrid`
