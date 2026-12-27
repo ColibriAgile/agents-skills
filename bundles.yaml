@@ -4,7 +4,7 @@
 # "core" é obrigatório em todo projeto; os demais são compostos pelo projeto
 # (stack + temáticas) ou instalados pontualmente (ex: authoring).
 
-repo: ColibriAgile/agents-instructions
+repo: ColibriAgile/agents-skills
 
 channels:
   production:
