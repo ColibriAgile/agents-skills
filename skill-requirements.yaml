@@ -69,6 +69,7 @@ skills:
       - O snapshot exige permissão para criar e restaurar bancos no SQL Server local.
       - Os casos de tela web exigem uma ferramenta de navegador na sessão; sem ela, eles ficam assistidos.
       - O usuário do MCP Atlassian precisa de permissão para mover a tarefa para In test e para comentar.
+      - Os casos de tela Windows usam UI Automation e mensagens de janela pelo PowerShell, sem ferramenta de mouse e teclado.
   # SKILLS/colibri-capturas-avalonia/SKILL.md, passos 2 e 3; references/jira-anexos.md; scripts/enviar-imagens.ps1.
   colibri-capturas-avalonia:
     tools: [.NET SDK 11, PowerShell 7, MCP Atlassian]

@@ -42,7 +42,7 @@ No código e no GitHub, a skill só lê: ela consulta commits e execuções e ba
 | **Assistido** | Uma pessoa faz a ação (tocar no POS, passar um cartão, usar o app no aparelho), e a skill confere o resultado no log, no banco ou na API. |
 | **Manual** | Só uma pessoa pode julgar o resultado: papel impresso, som, aparência, equipamento físico. |
 
-Escolha a primeira classe da tabela que serve ao caso.
+Escolha a primeira classe da tabela que serve ao caso. Numa tela Windows, a skill age sem mouse nem teclado (`references/desktop.md`): a parte que ela não alcança assim é assistida.
 
 ## Vereditos
 

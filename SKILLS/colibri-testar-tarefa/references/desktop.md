@@ -1,8 +1,18 @@
 # Casos de POS e outros programas Windows
 
-O padrão destes casos é **Assistido**. Eles só são automáticos quando a sessão tem uma ferramenta de controle do computador (computer use) e o usuário autorizou o uso no programa.
+Primeiro, procure um caminho sem tela: a regra do caso pode estar numa rota do CIS ou do PIS, num script do banco ou na abertura do programa. Teste esse caminho como automático.
 
-Primeiro, procure um caminho sem tela: a regra do caso pode estar numa rota do CIS ou do PIS, num script do banco ou na abertura do programa. Teste esse caminho como automático e deixe para a pessoa só a parte da tela.
+## Tela sem mouse nem teclado
+
+A pessoa continua a usar a máquina durante os testes. Numa tela Windows (Delphi, Windows Forms), a skill age sem mover o cursor, sem enviar teclas e sem tirar o foco da janela em uso. O programa pode ficar minimizado.
+
+- **Ler:** use a UI Automation pelo PowerShell (`System.Windows.Automation`) para achar a janela e os controles e ler os nomes, os valores e o `NativeWindowHandle`. A leitura não muda o foco.
+- **Agir:** envie mensagens de janela ao handle do controle: `WM_SETTEXT` para um texto, `BM_CLICK` para um botão ou uma caixa de marcação. Use `PostMessage` quando o clique abre uma janela modal, porque o `SendMessage` só volta quando ela fecha.
+- **Fora:** os padrões de ação da UI Automation (`Invoke`, `Toggle`, `SetValue`) tiram o foco da janela em uso. As ferramentas que controlam o mouse ou o teclado (computer use, Windows MCP, `SendKeys`, `SendInput`) e as chamadas que trazem a janela para a frente só entram com um pedido explícito do usuário.
+- **Conferir:** depois da primeira ação em cada programa, confira que a janela em primeiro plano (`GetForegroundWindow`) é a mesma de antes. Se ela mudou, pare de agir nesse programa.
+- **Evidência:** os valores lidos nos controles, o log e o banco. Uma captura de tela só entra com a janela visível.
+
+A parte do caso que estas mensagens não alcançam é **Assistida**: um controle sem handle (`TSpeedButton`, `TLabel`, grade de terceiros), um gesto de mouse ou um equipamento.
 
 ## Versão em execução
 
