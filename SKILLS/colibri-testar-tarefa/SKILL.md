@@ -73,7 +73,7 @@ Para cada chave:
    - os casos por classe, e os bloqueados com o que falta;
    - o que a skill precisa receber: credenciais de cada perfil que os casos usam, acesso ao PostgreSQL, massa de dados;
    - os serviços a parar ou reiniciar, com os comandos para o usuário rodar num prompt elevado;
-   - cada pacote, com a versão instalada e a versão a instalar. Se 2 tarefas pedem o mesmo pacote, use a maior versão. Se a instalada é maior que a pedida, a recomendação é manter a instalada;
+   - cada pacote, com a versão instalada e a versão a instalar. Se 2 tarefas pedem o mesmo pacote, use a maior versão. Se a instalada é maior que a pedida, a recomendação é manter a instalada. Inclua os pacotes de que ele depende: leia `dependencias` no `manifesto.server` do commit do build, porque o comentário da tarefa pode não citar todos;
    - o servidor e o banco que os testes alteram, para o usuário confirmar que é um banco de teste;
    - os serviços do item 4 no ar: os dados de teste podem sair por eles;
    - o aviso de que a restauração do passo 6 desfaz tudo o que qualquer pessoa gravar neste banco durante os testes.
@@ -86,9 +86,10 @@ Antes do item 1, anote a hora: ela é a **hora zero**. O log anterior a ela most
 
 1. Pule os pacotes que já estão na versão do plano.
 2. Baixe cada pacote com `gh run download <id da execução> -R <owner>/<repo> --name <artefato> --dir <pasta da execução>/pacotes/<artefato>`. Se o `gh` não tem acesso ou o artefato expirou, **pergunte** o caminho do arquivo.
-3. Aplique cada `.cmpkg` ou `.zip` com o script do Master e `-Arquivo`. Os códigos de saída estão no passo 6 de `../colibri-testar-pacote/SKILL.md`.
-4. Se a tarefa não tem pacote e a alteração está só no repositório local, peça ao usuário para rodar `/colibri-testar-pacote` e espere.
-5. Leia de novo as versões no Master. Se uma versão é diferente da do plano, os casos dela ficam **Bloqueados**.
+3. Leia `GET <Master>/api/updater/`. Cada item de `updaters` é um ColibriLauncher aberto, que pode impedir a instalação (`atualizacao_tempo_excedido_updaters`). Peça ao usuário para fechar o POS, os outros programas do Colibri e o Launcher dessas máquinas, e espere a lista ficar vazia.
+4. Aplique cada `.cmpkg` ou `.zip` com o script do Master e `-Arquivo`, primeiro as dependências. O erro `pacote_nao_atualizavel_dependencia` mostra um pacote fora do plano: ache o build dele, mostre o que ele muda e **pergunte** antes de instalar. Os códigos de saída estão no passo 6 de `../colibri-testar-pacote/SKILL.md`.
+5. Se a tarefa não tem pacote e a alteração está só no repositório local, peça ao usuário para rodar `/colibri-testar-pacote` e espere.
+6. Leia de novo as versões no Master. Se uma versão é diferente da do plano, os casos dela ficam **Bloqueados**.
 
 *Pronto quando:* o Master mostra a versão do plano como `completo` para cada pacote, ou os casos do pacote estão bloqueados.
 

@@ -25,4 +25,5 @@ Se o caso diz "o log não mostra o erro X", confira também que o log tem linhas
 ## TEF e nota fiscal
 
 - **TEF:** confira o ambiente de homologação e o cartão de teste com a pessoa. Anote o NSU de cada transação.
+- **Venda de teste:** encerrar uma venda no POS pode emitir a nota sozinho. Antes da primeira venda, confira com o usuário o ambiente fiscal e para onde os serviços do item 4 do passo 2 enviam os dados: a restauração do banco não desfaz uma nota nem um envio.
 - **Nota fiscal:** confira homologação (`tpAmb` 2) no XML da primeira nota antes de emitir as outras.

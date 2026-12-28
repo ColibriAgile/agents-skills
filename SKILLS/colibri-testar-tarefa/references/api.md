@@ -15,7 +15,7 @@ No PIS, o header `X-API-Version` escolhe a versão da API. Sem ele, vale a `1.0`
 
 ## Autenticação
 
-No CIS e no PIS, use as credenciais de teste da skill `colibri-cis-testes`. Quando o caso depende de quem faz a chamada (funcionário com turno aberto, sem permissão), peça no plano 1 credencial por perfil. Se um serviço responde `401` fora do previsto, **pergunte** a credencial. As credenciais ficam só na memória da sessão.
+No CIS e no PIS, use as credenciais de teste da skill `colibri-cis-testes`. Quando o caso depende de quem faz a chamada (funcionário com turno aberto, sem permissão), peça no plano 1 credencial por perfil. Se um serviço responde `401` fora do previsto, **pergunte** a credencial. Para um login real, crie na pasta da execução um script que pede usuário e senha com `Read-Host -AsSecureString`, faz as chamadas e grava só as respostas. O usuário roda esse script no terminal dele, e a senha não passa pela conversa.
 
 A rota `/v1/aplicativo/info/` do CIS devolve a string de conexão com a senha do banco. Extraia só `dados.app` e `dados.conexao.banco` no próprio comando, sem mostrar o corpo.
 
