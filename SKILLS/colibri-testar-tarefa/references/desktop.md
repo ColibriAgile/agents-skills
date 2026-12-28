@@ -4,13 +4,9 @@ O padrão destes casos é **Assistido**. Eles só são automáticos quando a ses
 
 Primeiro, procure um caminho sem tela: a regra do caso pode estar numa rota do CIS ou do PIS, num script do banco ou na abertura do programa. Teste esse caminho como automático e deixe para a pessoa só a parte da tela.
 
-## Como conduzir um caso assistido
+## Versão em execução
 
-1. Prepare tudo antes de chamar a pessoa: massa de dados, configuração e permissões.
-2. Mostre 1 caso por vez: a ação em passos curtos, com o nome dos botões, e o que observar.
-3. Espere a pessoa dizer que terminou ou o que viu.
-4. Confira o resultado sem depender só do relato: o log no intervalo do caso, as linhas gravadas no banco e a consulta pela API.
-5. Se o relato e o log divergem, o caso é **Falhou**, com os 2 lados na evidência.
+O pacote `completo` no Master não prova que o terminal abriu a versão nova. Antes do primeiro caso de cada programa, confira a versão que está aberta: a entrada `Version Info` (`FileVersion`) que o programa grava no log quando abre, ou `(Get-Item <exe>).VersionInfo.FileVersion`. Se a versão é diferente da do plano, peça para fechar e abrir o programa. Se ela continua diferente, os casos do programa ficam **Bloqueados**.
 
 ## Logs
 
@@ -19,8 +15,6 @@ Primeiro, procure um caminho sem tela: a regra do caso pode estar numa rota do C
 | POS | `colibriPOS` |
 | Back Office | `colibriBackOffice` |
 | Plugins | `Plugins.Manager`, `Plugin.Payment`, `plugin.fiscal`, `Plugin.DConnect` |
-
-Se o caso diz "o log não mostra o erro X", confira também que o log tem linhas no intervalo: um log vazio não prova nada.
 
 ## TEF e nota fiscal
 
