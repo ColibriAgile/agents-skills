@@ -135,3 +135,11 @@ bundles:
     description: "Compatibilidade de projetos .NET entre Windows e Linux."
     skills:
       - dotnet-multiplataforma
+
+  qa:
+    description: "Teste das tarefas que esperam o QA: executa no Colibri local o que dá para automatizar, com evidência, e separa o que exige uma pessoa."
+    skills:
+      - colibri-testar-tarefa
+      - colibri-testar-pacote
+      - colibri-cis-testes
+      - colibri-refinar-tarefa

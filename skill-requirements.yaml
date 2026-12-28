@@ -60,6 +60,15 @@ skills:
       - O gh precisa estar autenticado com permissão para disparar workflows, ler logs e baixar artefatos do repositório.
       - O Colibri Master precisa estar no ar; a URL padrão é http://localhost:4000.
       - O envio multipart usa Invoke-RestMethod -Form, que exige PowerShell 7.
+  # SKILLS/colibri-testar-tarefa/SKILL.md, passos 1 a 7; references/; scripts/coletar-logs.ps1. Usa scripts de SKILLS/colibri-testar-pacote e SKILLS/colibri-cis-testes e lê o ID do campo em SKILLS/colibri-refinar-tarefa/SKILL.md. Os requisitos de references/entrega.md repetem o passo 1 de SKILLS/colibri-para-teste/SKILL.md e os IDs de SKILLS/colibri-notas-release/SKILL.md.
+  colibri-testar-tarefa:
+    platforms: [win32]
+    tools: [PowerShell 7, GitHub CLI, sqlcmd, SQL Server, Colibri Master local, MCP Atlassian]
+    notes:
+      - O gh precisa de acesso de leitura aos repositórios dos pacotes; sem ele, o usuário informa o arquivo do pacote.
+      - O snapshot exige permissão para criar e restaurar bancos no SQL Server local.
+      - Os casos de tela web exigem uma ferramenta de navegador na sessão; sem ela, eles ficam assistidos.
+      - O usuário do MCP Atlassian precisa de permissão para mover a tarefa para In test e para comentar.
   # SKILLS/colibri-capturas-avalonia/SKILL.md, passos 2 e 3; references/jira-anexos.md; scripts/enviar-imagens.ps1.
   colibri-capturas-avalonia:
     tools: [.NET SDK 11, PowerShell 7, MCP Atlassian]
