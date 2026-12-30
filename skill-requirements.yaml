@@ -44,6 +44,13 @@ skills:
     notes:
       - O gh precisa estar autenticado com permissão para disparar workflows e ler artefatos do repositório.
       - O MCP do Atlassian precisa do conector v2 (discover e execute*), com permissão de escrita no Jira.
+  # SKILLS/maestro-para-teste/SKILL.md, passos 1 a 7. Lê os IDs dos campos em SKILLS/colibri-notas-release/SKILL.md e SKILLS/colibri-refinar-tarefa/SKILL.md.
+  maestro-para-teste:
+    tools: [Git, curl, jq, MCP Atlassian]
+    notes:
+      - O Git precisa de acesso de escrita aos repositórios r4-* no Bitbucket; os PRs, o merge e os pipelines ficam com o usuário, no navegador.
+      - A conferência da publicação usa a URL pública das APIs em DEV, só com GET.
+      - O MCP do Atlassian precisa do conector v2 (discover e execute*), com permissão de escrita no Jira.
   # SKILLS/sdd-hotfix/SKILL.md, passos 1 a 9; references/criar-chamado.md. Lê os IDs dos campos em SKILLS/colibri-refinar-tarefa/SKILL.md e SKILLS/colibri-notas-release/SKILL.md.
   sdd-hotfix:
     tools: [Git, GitHub CLI, MCP Atlassian, MCP Slack]

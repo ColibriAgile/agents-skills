@@ -144,3 +144,11 @@ bundles:
       - colibri-testar-pacote
       - colibri-cis-testes
       - colibri-refinar-tarefa
+
+  maestro-qa:
+    description: "Passagem de tarefas do Maestro (projeto REST, repositórios r4-*) para o QA: PR para a develop, publicação em DEV, roteiro de teste e campos do Jira."
+    skills:
+      - maestro-para-teste
+      - colibri-campos-release
+      - colibri-notas-release
+      - colibri-refinar-tarefa
