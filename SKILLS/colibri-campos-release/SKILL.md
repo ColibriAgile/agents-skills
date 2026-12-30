@@ -78,7 +78,7 @@ Informe: os 2 textos, se a skill gravou os campos e os valores antigos que os te
 
 - 1 parágrafo, sem lista e sem tópicos.
 - Explica o que mudou do ponto de vista do usuário final e qual é o benefício.
-- Começa com uma forma destas: "Agora é possível…", "Melhorada a experiência de…", "Corrigido um problema que…", "O sistema passou a…", "A navegação foi simplificada…", "Implementado endpoint…".
+- Começa com uma forma destas: "Agora é possível…", "Melhorada a experiência de…", "Corrigido um problema que…", "O sistema passou a…", "A navegação foi simplificada…". Quando a entrega é uma API, também "Implementado endpoint…".
 - Exemplos:
   - `Corrigido um problema que poderia impedir a atualização de informações cadastrais em situações específicas, garantindo maior estabilidade e confiabilidade no processo.`
   - `Agora é possível acompanhar o status dos pedidos diretamente na tela principal, facilitando o controle e o acompanhamento das operações.`
@@ -87,7 +87,7 @@ Informe: os 2 textos, se a skill gravou os campos e os valores antigos que os te
 
 - Português do Brasil, claro e profissional, para usuários finais e áreas de negócio.
 - Uma sigla interna tem a explicação junto.
-- O texto fala só do efeito visível. A implementação fica fora: classes, métodos, frameworks, bibliotecas, refatorações, ajustes internos e a estrutura interna do sistema.
-- Exceção, só nas Release notes: o texto cita o contrato público que muda para quem integra ou administra o sistema. São os nomes de APIs e endpoints, e as tabelas, colunas, procedures, views e functions criadas ou alteradas.
+- O texto fala só do efeito visível. A implementação fica fora: classes, métodos, frameworks, bibliotecas, refatorações, ajustes internos, objetos do banco de dados (tabelas, colunas, procedures, views, functions e scripts) e a estrutura interna do sistema.
+- API e endpoint, só nas Release notes: o texto cita o endpoint quando ele é a funcionalidade entregue, ou seja, quando o chamado pede a API para quem integra (ex.: um novo endpoint de consulta de pedidos). Quando a API ou o campo novo é só um meio, um pré-requisito ou um efeito colateral de outra funcionalidade, fica fora. Na dúvida, pergunte: sem o endpoint, ainda há uma funcionalidade para contar? Se há, conte só a funcionalidade.
 
 Exemplo de campos bem preenchidos: o `WIN-3355`.
