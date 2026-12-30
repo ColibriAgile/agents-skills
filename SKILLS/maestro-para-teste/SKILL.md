@@ -116,7 +116,7 @@ Sem branch pendente em nenhum repositório, vá ao passo 4.
 2. Alterações da tarefa feitas direto na `develop` ou na `main` vão para uma branch nova: `git switch -c feature/<CHAVE>`.
 3. Se `git log <branch>..origin/develop` mostra commits, confira o conflito com `git merge-tree --write-tree origin/develop <branch>`. Com conflito, mostre os arquivos e **pergunte** como resolver.
 4. Envie: `git push -u origin <branch>`. A `develop` e a `main` recebem mudança só por PR. Se o push é recusado, mostre a saída e pare.
-5. Monte o link de cada PR: `https://bitbucket.org/rssolutions/<slug>/pull-requests/new?source=<branch>&dest=develop`, com um título no padrão dos commits do repositório e uma descrição curta (o que muda, como testar, variáveis novas). Se o PR da branch já existe, o push já o atualizou: peça o link dele em vez de propor outro.
+5. Monte o link de cada PR: `https://bitbucket.org/rssolutions/<slug>/pull-requests/new?source=<branch>&dest=develop`, com um título no padrão dos commits do repositório e uma descrição curta (o que muda, como testar, variáveis novas). Se o PR da branch já existe, o push já o atualizou: peça o link dele em vez de propor outro. Peça ao usuário para marcar "Close source branch" no PR: o merge já apaga a branch remota.
 6. Diga a **ordem de merge** quando há mais de 1 repositório: `r4-libs`, `r4-database`, as APIs de que outras dependem, os outros módulos. Um módulo que usa mudança do `r4-libs` precisa do submódulo `libs` apontado para um commit que está na `develop` do `r4-libs`.
 7. Se a tarefa está em `In progress`, mova para `Ready to review` como no passo 6.
 8. Pare aqui. O relatório traz os links, a ordem de merge e o pedido para rodar `/maestro-para-teste <CHAVE>` depois dos merges.
@@ -189,15 +189,19 @@ O fluxo do projeto não tem atalho: `In progress` → `Ready to review` → `In 
 
 ## Passo 7: Limpar e relatar
 
-1. Só para branches mescladas: `git worktree remove <pasta>` e `git branch -d <branch>`, a partir do clone principal. Se o Git recusa, mostre o motivo e deixe como está. A branch remota fica com a configuração do PR.
-2. Num clone que está na `develop` com a árvore limpa, `git pull --ff-only`.
-3. Informe ao usuário:
+1. Só para branches mescladas: `git worktree remove <pasta>` e `git branch -d <branch>`, a partir do clone principal. Se o Git recusa, mostre o motivo e deixe como está.
+2. Apague **sempre** a branch remota de cada branch mesclada na `develop`, sem perguntar: o teste usa o código da `develop`, e a branch não tem mais função. Isso vale também quando a tarefa ficou em `Ready to review` à espera do revisor. Em cada repositório da tarefa:
+   1. Rode `git fetch --prune origin`. Se `origin/<branch>` não existe mais, o merge já a apagou.
+   2. Confirme que todos os commits dela estão na `develop`: `git merge-base --is-ancestor origin/<branch> origin/develop`. Com commit fora da `develop`, mantenha a branch, mostre os commits e diga que falta um PR.
+   3. Apague com `git push --force-with-lease=<branch>:<SHA de origin/<branch>> origin --delete <branch>`: o Git recusa se alguém enviou um commit depois da conferência. A `develop` e a `main` nunca são apagadas.
+3. Num clone que está na `develop` com a árvore limpa, `git pull --ff-only`.
+4. Informe ao usuário:
    - a chave, o status final e o próximo passo, com o responsável;
    - os campos gravados e as pendências aceitas;
    - para cada repositório: branches, PR, SHA do merge e a prova da publicação, com a origem (ambiente ou usuário);
    - as variáveis de ambiente novas e a situação de cada uma;
-   - as branches e worktrees removidas, e os arquivos sem commit que ficaram fora;
+   - as branches locais, as branches remotas e as worktrees removidas, as que ficaram e o motivo, e os arquivos sem commit que ficaram fora;
    - o link do comentário;
    - o passo em que a skill parou, se parou.
 
-*Pronto quando:* o relatório tem cada item que se aplica à execução.
+*Pronto quando:* nenhuma branch mesclada na `develop` continua no remoto, ou o relatório diz por que ela ficou, e o relatório tem cada item que se aplica à execução.
