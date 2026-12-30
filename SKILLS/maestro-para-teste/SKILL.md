@@ -24,7 +24,7 @@ Uma falha num passo para a skill: os passos seguintes ficam sem fazer, e o relat
 | Campo Reviewed by | `customfield_10852` |
 | Bitbucket | `https://bitbucket.org/rssolutions/<slug>` |
 | APIs em DEV | `https://api.cbo40.dev.colibri.com.br<prefixo>` |
-| Web em DEV | `https://cbo40.dev.colibri.com.br`, publicada pelo Amplify |
+| Web em DEV | `https://maestro.dev.colibri.com.br`, publicada pelo Amplify |
 
 O `<slug>` é o nome do repositório em `git remote get-url origin`. O nome da pasta do clone pode ser outro.
 
